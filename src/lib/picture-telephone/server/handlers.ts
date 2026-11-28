@@ -2,8 +2,11 @@ import { type AiFeature } from '@/lib/ai/limits'
 
 import { mockDescribeLine, mockImageDataUrl } from '../mock'
 import {
-  IMAGE_MIME,
+  IMAGE_BUDGET_MS,
+  IMAGE_CALL_TIMEOUT_MS,
+  IMAGE_MIN_CALL_MS,
   IMAGE_REJECTED_MESSAGE,
+  IMAGE_RESERVE_MS,
   MAX_DESCRIBE_IMAGE_CHARS,
   MAX_MODERATE_TEXT,
   MAX_SENTENCE_RAW,
@@ -14,7 +17,7 @@ import {
 import { cleanDescription, describeWithPersona } from '../safety/describe'
 import { isMockMode } from '../safety/mock-mode'
 import { type ModerationFn, isUnavailable, moderateImage } from '../safety/moderate'
-import { REWRITE_SYSTEM, STARTER_SYSTEM, isKnownPersona, personaSystem } from '../safety/personas'
+import { GENTLEST_REWRITE_SYSTEM, REWRITE_SYSTEM, STARTER_SYSTEM, isKnownPersona, personaSystem } from '../safety/personas'
 import { buildImagePrompt, buildSaferPrompt } from '../safety/prompt'
 import { getSigningKey, imageDigest, parseImageDataUrl, signImage, verifyImage } from '../safety/signing'
 import { type TextVerdict, checkTextSafety } from '../safety/text-safety'
@@ -38,6 +41,11 @@ export class ContentPolicyError extends Error {
   }
 }
 
+export interface GeneratedImage {
+  b64: string
+  mime: string
+}
+
 export interface TextRequest {
   system: string
   user: string
@@ -53,8 +61,8 @@ export interface Deps {
   moderation: ModerationFn
   imageGenerationAllowed(): boolean
   imageDisableReason(): string
-  /** Returns base64 jpeg bytes. Throws ContentPolicyError for a policy refusal, anything else is upstream. */
-  generateImage(prompt: string, model: string): Promise<string>
+  /** Returns base64 bytes plus their real MIME type. Throws ContentPolicyError for a policy refusal, anything else is upstream. `timeoutMs` bounds the whole call. */
+  generateImage(prompt: string, model: string, opts?: { timeoutMs?: number }): Promise<GeneratedImage>
   completeText(req: TextRequest): Promise<string>
   checkModerateLimit(uid: string): Promise<{ limited: boolean }>
   random(): number
@@ -89,33 +97,65 @@ function verdictResponse(v: Extract<TextVerdict, { ok: false }>): Response {
   return v.reason === 'unavailable' ? moderationDown() : textRejected()
 }
 
-/** Never log prompts, sentences or messages: names and status only. */
+/** Name, status, code, OpenAI type/param and a truncated message. Never log prompts, sentences, images or keys. */
+export function errorSummary(err: unknown): Record<string, unknown> {
+  const e = err as {
+    name?: string
+    status?: number
+    code?: string
+    type?: string
+    param?: string
+    message?: unknown
+    paramSet?: string
+  } | null
+  const str = (v: unknown) => (typeof v === 'string' ? v : undefined)
+  return {
+    name: str(e?.name),
+    status: typeof e?.status === 'number' ? e.status : undefined,
+    code: str(e?.code),
+    type: str(e?.type),
+    param: str(e?.param),
+    message: typeof e?.message === 'string' ? e.message.slice(0, 300) : undefined,
+    paramSet: str(e?.paramSet),
+  }
+}
+
 function logFailure(where: string, err: unknown): void {
-  const e = err as { name?: string; status?: number; code?: string } | null
-  console.error(`[picture-telephone] ${where} failed`, { name: e?.name, status: e?.status, code: e?.code })
+  console.error(`[picture-telephone] ${where} failed`, errorSummary(err))
+}
+
+/** 5xx, 429, 408, network and timeout failures are worth one more try with the same prompt. */
+export function isTransient(err: unknown): boolean {
+  const e = err as { status?: number; name?: string; code?: string; transient?: boolean } | null
+  if (!e) return false
+  if (e.transient === true) return true
+  if (typeof e.status === 'number') return e.status >= 500 || e.status === 429 || e.status === 408
+  if (e.name === 'AbortError' || e.name === 'TimeoutError') return true
+  return typeof e.code === 'string' && /^(ECONNRESET|ETIMEDOUT|ECONNREFUSED|EAI_AGAIN|UND_ERR)/.test(e.code)
 }
 
 /* ------------------------------------------------------------------ image */
 
-type Attempt = { kind: 'ok'; b64: string } | { kind: 'content' } | { kind: 'unavailable' }
+type Attempt = { kind: 'ok'; b64: string; mime: string } | { kind: 'content' } | { kind: 'unavailable' }
 
-async function attemptImage(deps: Deps, prompt: string): Promise<Attempt> {
-  let b64: string
+async function attemptImage(deps: Deps, prompt: string, timeoutMs: number): Promise<Attempt> {
+  let image: GeneratedImage
   try {
-    b64 = await deps.generateImage(prompt, imageModel(deps.env))
+    image = await deps.generateImage(prompt, imageModel(deps.env), { timeoutMs })
   } catch (err) {
     if (err instanceof ContentPolicyError) return { kind: 'content' }
     throw err
   }
-  const decision = await moderateImage(`data:${IMAGE_MIME};base64,${b64}`, deps.moderation)
-  if (decision.allowed) return { kind: 'ok', b64 }
+  const { b64, mime } = image
+  const decision = await moderateImage(`data:${mime};base64,${b64}`, deps.moderation)
+  if (decision.allowed) return { kind: 'ok', b64, mime }
   return { kind: isUnavailable(decision) ? 'unavailable' : 'content' }
 }
 
-async function saferSentence(deps: Deps, sentence: string): Promise<string> {
+async function saferSentence(deps: Deps, sentence: string, system = REWRITE_SYSTEM): Promise<string> {
   try {
     const raw = await deps.completeText({
-      system: REWRITE_SYSTEM,
+      system,
       user: `Sentence to rewrite:\n"""\n${sentence}\n"""`,
       maxTokens: 60,
       temperature: 0.5,
@@ -160,18 +200,50 @@ export async function handleImage(request: Request, deps: Deps): Promise<Respons
   const spent = await deps.spend(gate.claims, 'picture-telephone-image')
   if (spent) return spent.error
 
-  try {
-    let result = await attemptImage(deps, buildImagePrompt(sentence))
-    if (result.kind === 'content') {
-      // One regenerate, from a gentler rewrite of the sentence.
-      const safer = await saferSentence(deps, sentence)
-      result = await attemptImage(deps, buildSaferPrompt(safer))
-    }
-    if (result.kind === 'unavailable') return moderationDown()
-    if (result.kind === 'content') return fail(422, 'IMAGE_REJECTED', IMAGE_REJECTED_MESSAGE)
+  const startedAt = Date.now()
+  const remainingMs = () => IMAGE_BUDGET_MS - (Date.now() - startedAt) - IMAGE_RESERVE_MS
 
-    const signature = signImage(Buffer.from(result.b64, 'base64'), key)
-    return json({ image: `data:${IMAGE_MIME};base64,${result.b64}`, signature, mock: false })
+  // Progressive easing: normal prompt, then a gentle rewrite, then the gentlest
+  // (a couple of harmless nouns). Prompts are built lazily so rewrites cost
+  // nothing unless needed.
+  const prompts: Array<() => Promise<string>> = [
+    async () => buildImagePrompt(sentence),
+    async () => buildSaferPrompt(await saferSentence(deps, sentence)),
+    async () => buildSaferPrompt(await saferSentence(deps, sentence, GENTLEST_REWRITE_SYSTEM)),
+  ]
+
+  try {
+    let transientRetried = false
+    let lastTransient: unknown = null
+    for (let i = 0; i < prompts.length; i++) {
+      if (i > 0 && remainingMs() < IMAGE_MIN_CALL_MS) break
+      const prompt = await prompts[i]()
+      let result: Attempt | null = null
+      for (let tries = 0; tries < 2 && !result; tries++) {
+        const timeoutMs = Math.min(IMAGE_CALL_TIMEOUT_MS, remainingMs())
+        if (timeoutMs < IMAGE_MIN_CALL_MS) {
+          if (lastTransient) throw lastTransient
+          return fail(422, 'IMAGE_REJECTED', IMAGE_REJECTED_MESSAGE)
+        }
+        try {
+          result = await attemptImage(deps, prompt, timeoutMs)
+        } catch (err) {
+          // One retry of the same prompt for the whole request, then UPSTREAM.
+          if (!isTransient(err) || transientRetried) throw err
+          transientRetried = true
+          lastTransient = err
+          logFailure('image (transient, retrying)', err)
+        }
+      }
+      if (!result) throw lastTransient
+      if (result.kind === 'unavailable') return moderationDown()
+      if (result.kind === 'ok') {
+        const signature = signImage(Buffer.from(result.b64, 'base64'), key)
+        return json({ image: `data:${result.mime};base64,${result.b64}`, signature, mock: false })
+      }
+      // content: ease the prompt and go again
+    }
+    return fail(422, 'IMAGE_REJECTED', IMAGE_REJECTED_MESSAGE)
   } catch (err) {
     logFailure('image', err)
     return upstream()

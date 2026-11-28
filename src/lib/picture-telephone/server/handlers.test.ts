@@ -37,7 +37,7 @@ function setup(over: Partial<Deps> = {}, opts: { textMods?: Mod[]; imageMods?: M
   const completions = [...(opts.completions ?? ['A calm little boat floats on a quiet pond.'])]
   const next = (q: Mod[]): Mod => (q.length > 1 ? q.shift() : q[0])
   const spend = vi.fn(async () => null)
-  const generate = vi.fn(async () => JPEG_B64)
+  const generate = vi.fn(async () => ({ b64: JPEG_B64, mime: 'image/jpeg' }))
   const complete = vi.fn(async () => {
     const c = completions.length > 1 ? completions.shift()! : completions[0]
     if (c === 'THROW') throw new Error('upstream')
@@ -171,15 +171,48 @@ describe('image route', () => {
     expect(s.generate.mock.calls[1][0]).toContain('a friendly cartoon scene with a cheerful animal')
   })
 
-  it('returns IMAGE_REJECTED after the one regenerate also fails, and never an image', async () => {
-    const s = setup({}, { imageMods: [FLAGGED] })
+  it('eases through three prompts, then returns IMAGE_REJECTED and never an image', async () => {
+    const s = setup({}, { imageMods: [FLAGGED], completions: ['A gentle cat naps on a soft mat.', 'A happy cat and a mat in a meadow.'] })
     const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
     expect(res.status).toBe(422)
     const body = await res.json()
     expect(body.code).toBe('IMAGE_REJECTED')
     expect(body.image).toBeUndefined()
-    expect(s.generate).toHaveBeenCalledTimes(2)
+    expect(s.generate).toHaveBeenCalledTimes(3)
+    const prompts = s.generate.mock.calls.map(c => c[0] as string)
+    expect(prompts[0]).toContain('a cat on a mat')
+    expect(prompts[0]).not.toContain('calm, gentle, wholesome')
+    expect(prompts[1]).toContain('A gentle cat naps on a soft mat.')
+    expect(prompts[2]).toContain('A happy cat and a mat in a meadow.')
+    expect(prompts[2]).toContain('calm, gentle, wholesome')
+    expect(s.complete).toHaveBeenCalledTimes(2)
+    expect(s.complete.mock.calls[1][0].system).not.toBe(s.complete.mock.calls[0][0].system)
     expect(s.spend).toHaveBeenCalledTimes(1)
+  })
+
+  it('succeeds on the third, gentlest attempt', async () => {
+    const s = setup({}, { imageMods: [FLAGGED, FLAGGED, CLEAN] })
+    const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
+    expect(res.status).toBe(200)
+    expect(s.generate).toHaveBeenCalledTimes(3)
+  })
+
+  it('carries a PNG MIME through the data URL, moderation and signature', async () => {
+    const PNG_B64 = Buffer.from('fake png bytes for tests').toString('base64')
+    const seen: string[] = []
+    const s = setup({}, {})
+    s.generate.mockResolvedValue({ b64: PNG_B64, mime: 'image/png' })
+    const base = s.deps.moderation
+    s.deps.moderation = async (input, signal) => {
+      if (Array.isArray(input)) seen.push(input[0].image_url.url)
+      return base(input, signal)
+    }
+    const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
+    expect(res.status).toBe(200)
+    const body = await res.json()
+    expect(body.image).toBe(`data:image/png;base64,${PNG_B64}`)
+    expect(body.signature).toBe(signImage(Buffer.from(PNG_B64, 'base64'), KEY))
+    expect(seen).toEqual([`data:image/png;base64,${PNG_B64}`])
   })
 
   it('fails closed when image moderation is unavailable, without regenerating', async () => {
@@ -187,17 +220,56 @@ describe('image route', () => {
     const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
     expect(res.status).toBe(503)
     const body = await res.json()
+    expect(body.code).toBe('MODERATION_UNAVAILABLE')
     expect(body.image).toBeUndefined()
     expect(s.generate).toHaveBeenCalledTimes(1)
   })
 
-  it('does not regenerate on an upstream failure', async () => {
+  it('does not retry a non-transient upstream failure', async () => {
     const s = setup()
     s.generate.mockRejectedValueOnce(new Error('boom'))
     const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
     expect(res.status).toBe(502)
     expect(await res.json()).toMatchObject({ code: 'UPSTREAM', retryable: true })
     expect(s.generate).toHaveBeenCalledTimes(1)
+  })
+
+  it('retries the same prompt once on a transient error and can succeed', async () => {
+    const s = setup()
+    s.generate.mockRejectedValueOnce(Object.assign(new Error('overloaded'), { status: 503 }))
+    const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
+    expect(res.status).toBe(200)
+    expect(s.generate).toHaveBeenCalledTimes(2)
+    expect(s.generate.mock.calls[1][0]).toBe(s.generate.mock.calls[0][0])
+  })
+
+  it('returns UPSTREAM after one transient retry also fails', async () => {
+    const s = setup()
+    s.generate.mockRejectedValue(Object.assign(new Error('rate limited'), { status: 429 }))
+    const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
+    expect(res.status).toBe(502)
+    expect((await res.json()).code).toBe('UPSTREAM')
+    expect(s.generate).toHaveBeenCalledTimes(2)
+    expect(s.generate.mock.calls[1][0]).toBe(s.generate.mock.calls[0][0])
+    expect(s.spend).toHaveBeenCalledTimes(1)
+  })
+
+  it('stops starting new attempts when the time budget is spent', async () => {
+    let now = 1_000_000
+    const spy = vi.spyOn(Date, 'now').mockImplementation(() => now)
+    try {
+      const s = setup({}, { imageMods: [FLAGGED] })
+      s.generate.mockImplementation(async () => {
+        now += 80_000
+        return { b64: JPEG_B64, mime: 'image/jpeg' }
+      })
+      const res = await handleImage(req({ sentence: 'a cat on a mat' }), s.deps)
+      expect(res.status).toBe(422)
+      expect(s.generate).toHaveBeenCalledTimes(1)
+      expect(s.generate.mock.calls[0][2]).toEqual({ timeoutMs: 40_000 })
+    } finally {
+      spy.mockRestore()
+    }
   })
 
   it('passes a limit refusal from the gate straight through', async () => {
@@ -287,6 +359,21 @@ describe('describe route', () => {
   it('returns 502 on an upstream model failure', async () => {
     const s = setup({}, { completions: ['THROW'] })
     expect((await handleDescribe(req(body()), s.deps)).status).toBe(502)
+  })
+})
+
+describe('describe route PNG', () => {
+  it('accepts a PNG-sized signed payload and passes image/png to the model', async () => {
+    const bytes = Buffer.alloc(2_000_000, 7) // ~2.7M base64 chars, over the old 2.5M cap
+    const b64 = bytes.toString('base64')
+    expect(b64.length).toBeGreaterThan(2_500_000)
+    const s = setup({}, { completions: ['Two cats sit quietly on a mat.'] })
+    const res = await handleDescribe(
+      req({ personalityId: 'literal-lou', image: `data:image/png;base64,${b64}`, signature: signImage(bytes, KEY) }),
+      s.deps,
+    )
+    expect(res.status).toBe(200)
+    expect(s.complete.mock.calls[0][0].image.mime).toBe('image/png')
   })
 })
 
