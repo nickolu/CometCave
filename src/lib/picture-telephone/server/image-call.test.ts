@@ -74,4 +74,79 @@ describe('generateImageWith', () => {
     await generateImageWith(c, 'p', 'm', { timeoutMs: 30_000 })
     expect(generate.mock.calls[0][1]).toEqual({ timeout: 30_000, maxRetries: 0 })
   })
+
+  describe('missing model', () => {
+    const missing = (model: string) =>
+      apiError(400, { code: 'invalid_value', param: 'model', message: `400 The model '${model}' does not exist.` })
+    const modelsCalled = (generate: { mock: { calls: Array<[Record<string, unknown>, unknown?]> } }) =>
+      generate.mock.calls.map(call => call[0].model)
+
+    it('falls through to the next model with the same params, without the minimal fallback', async () => {
+      const { c, generate } = client(async params => {
+        if (params.model === 'gpt-image-2') throw missing('gpt-image-2')
+        return { data: [{ b64_json: B64 }] }
+      })
+      const out = await generateImageWith(c, 'p', 'gpt-image-2')
+      expect(out).toEqual({ b64: B64, mime: 'image/jpeg' })
+      expect(modelsCalled(generate)).toEqual(['gpt-image-2', 'gpt-image-2.6-flare'])
+      expect(generate.mock.calls[1][0]).toMatchObject({ output_format: 'jpeg' })
+      expect(isOptimisedUnsupported()).toBe(false)
+      expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('gpt-image-2'))
+    })
+
+    it('recognises model_not_found by code and a message-only match', async () => {
+      for (const err of [
+        apiError(404, { code: 'model_not_found', message: 'nope' }),
+        apiError(400, { message: "The model `x` does not exist or you do not have access" }),
+      ]) {
+        resetImageParamCache()
+        const { c, generate } = client(async params => {
+          if (params.model === 'gpt-image-2') throw err
+          return { data: [{ b64_json: B64 }] }
+        })
+        await generateImageWith(c, 'p', 'gpt-image-2')
+        expect(modelsCalled(generate)).toEqual(['gpt-image-2', 'gpt-image-2.6-flare'])
+      }
+    })
+
+    it('remembers the dead model and skips it on the next call', async () => {
+      const { c, generate } = client(async params => {
+        if (params.model === 'gpt-image-2') throw missing('gpt-image-2')
+        return { data: [{ b64_json: B64 }] }
+      })
+      await generateImageWith(c, 'p', 'gpt-image-2')
+      generate.mockClear()
+      await generateImageWith(c, 'q', 'gpt-image-2')
+      expect(modelsCalled(generate)).toEqual(['gpt-image-2.6-flare'])
+    })
+
+    it('tries the env override model first, then the fallbacks without duplicates', async () => {
+      const { c, generate } = client(async params => {
+        if (params.model !== 'gpt-image-1-mini') throw missing(String(params.model))
+        return { data: [{ b64_json: B64 }] }
+      })
+      await generateImageWith(c, 'p', 'custom-model')
+      expect(modelsCalled(generate)).toEqual(['custom-model', 'gpt-image-2', 'gpt-image-2.6-flare', 'gpt-image-1-mini'])
+    })
+
+    it('throws the last error when every model is missing', async () => {
+      const { c, generate } = client(async params => {
+        throw missing(String(params.model))
+      })
+      await expect(generateImageWith(c, 'p', 'gpt-image-2')).rejects.toMatchObject({
+        status: 400,
+        message: expect.stringContaining('gpt-image-1-mini'),
+      })
+      expect(generate).toHaveBeenCalledTimes(3)
+    })
+
+    it('does not log the prompt', async () => {
+      const { c } = client(async params => {
+        if (params.model === 'gpt-image-2') throw missing('gpt-image-2')
+        return { data: [{ b64_json: B64 }] }
+      })
+      await generateImageWith(c, 'secret-prompt-text', 'gpt-image-2')
+      expect(JSON.stringify(vi.mocked(console.warn).mock.calls)).not.toContain('secret-prompt-text')
+    })
+  })
 })
