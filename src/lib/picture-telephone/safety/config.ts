@@ -32,6 +32,16 @@ export const IMAGE_QUALITY = 'low'
 export const IMAGE_FORMAT = 'jpeg'
 export const IMAGE_COMPRESSION = 60
 export const IMAGE_MIME = 'image/jpeg'
+/** The minimal param set returns the API default, PNG. */
+export const IMAGE_MIME_PNG = 'image/png'
+
+/* Time budget for the image route (maxDuration is 120s). New generation calls
+   only start while there is room for them; the rest is headroom for moderation
+   and signing. */
+export const IMAGE_BUDGET_MS = 100_000
+export const IMAGE_RESERVE_MS = 10_000
+export const IMAGE_CALL_TIMEOUT_MS = 40_000
+export const IMAGE_MIN_CALL_MS = 15_000
 
 export function imageModel(env: Record<string, string | undefined> = process.env): string {
   return env.PICTURE_TELEPHONE_IMAGE_MODEL?.trim() || DEFAULT_IMAGE_MODEL
@@ -42,8 +52,8 @@ export const TEXT_MODEL = 'claude-haiku-4-5-20251001'
 /** Longest accepted request fields. */
 export const MAX_SENTENCE_RAW = 400
 export const MAX_MODERATE_TEXT = 200
-/** Longest accepted data URL for `describe` (base64 characters). */
-export const MAX_DESCRIBE_IMAGE_CHARS = 2_500_000
+/** Longest accepted data URL for `describe` (base64 characters). A 1024px PNG is ~1.5-3 MB; Vercel's body limit is ~4.5 MB. */
+export const MAX_DESCRIBE_IMAGE_CHARS = 4_000_000
 
 /** Per-uid cap on the free `moderate` route. */
 export const MODERATE_RATE_WINDOW_MS = 60 * 60 * 1000
