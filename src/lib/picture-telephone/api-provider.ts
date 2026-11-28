@@ -14,12 +14,30 @@ interface ErrorBody {
   error?: string
   code?: string
   retryable?: boolean
+  debug?: unknown
 }
 
 const TRY_AGAIN = 'Something went wrong. Try again.'
 
+/** Pure. The owner-only `debug` object -> one compact line, or undefined. */
+export function formatDebug(debug: unknown): string | undefined {
+  if (!debug || typeof debug !== 'object') return undefined
+  const parts: string[] = []
+  for (const [k, v] of Object.entries(debug as Record<string, unknown>)) {
+    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') parts.push(`${k}=${v}`)
+  }
+  return parts.length ? parts.join(' ') : undefined
+}
+
 /** Pure. Server error body (plus HTTP status) -> the error the reducer understands. */
 export function mapApiFailure(status: number, body: ErrorBody | null): ProviderError {
+  const err = mapFailureCode(status, body)
+  const debug = formatDebug(body?.debug)
+  if (debug) err.debug = debug
+  return err
+}
+
+function mapFailureCode(status: number, body: ErrorBody | null): ProviderError {
   const message = body?.error || TRY_AGAIN
   switch (body?.code) {
     case 'TEXT_REJECTED':

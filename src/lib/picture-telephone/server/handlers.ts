@@ -10,7 +10,9 @@ import {
   MAX_DESCRIBE_IMAGE_CHARS,
   MAX_MODERATE_TEXT,
   MAX_SENTENCE_RAW,
+  MODERATION_MODEL,
   SAFE_SCENE_SENTENCE,
+  TEXT_MODEL,
   TEXT_REJECTED_MESSAGE,
   imageModel,
 } from '../safety/config'
@@ -57,6 +59,8 @@ export interface TextRequest {
 export interface Deps {
   env: Env
   requireSignedIn(request: Request): Promise<{ claims: AuthClaims } | { error: Response }>
+  /** True for the cave owner. Only the owner gets `debug` on failures. */
+  isOwner(claims: AuthClaims): boolean
   spend(claims: AuthClaims, feature: AiFeature): Promise<{ error: Response } | null>
   moderation: ModerationFn
   imageGenerationAllowed(): boolean
@@ -72,16 +76,28 @@ function json(body: Record<string, unknown>, status = 200): Response {
   return Response.json(body, { status })
 }
 
-function fail(status: number, code: string, error: string, retryable = false): Response {
-  return json({ error, code, retryable }, status)
+/** Owner-only failure details. Safe fields only: never prompts, sentences, images, keys or headers. */
+export type Debug = Record<string, unknown>
+type MakeDebug = (where: string, model: string, err?: unknown) => Debug | undefined
+
+function fail(status: number, code: string, error: string, retryable = false, debug?: Debug): Response {
+  return json(debug ? { error, code, retryable, debug } : { error, code, retryable }, status)
 }
 
 const badRequest = (msg: string) => fail(400, 'BAD_REQUEST', msg)
 const textRejected = () => fail(422, 'TEXT_REJECTED', TEXT_REJECTED_MESSAGE)
-const moderationDown = () =>
-  fail(503, 'MODERATION_UNAVAILABLE', 'The picture checker is not available right now. Try again in a minute.', true)
-const notConfigured = () => fail(503, 'NOT_CONFIGURED', 'Picture Telephone is not set up on this server yet.')
-const upstream = () => fail(502, 'UPSTREAM', 'The artist got stuck. Try again.', true)
+const moderationDown = (debug?: Debug) =>
+  fail(503, 'MODERATION_UNAVAILABLE', 'The picture checker is not available right now. Try again in a minute.', true, debug)
+const notConfigured = (debug?: Debug) =>
+  fail(503, 'NOT_CONFIGURED', 'Picture Telephone is not set up on this server yet.', false, debug)
+const upstream = (debug?: Debug) => fail(502, 'UPSTREAM', 'The artist got stuck. Try again.', true, debug)
+const imageRejected = (debug?: Debug) => fail(422, 'IMAGE_REJECTED', IMAGE_REJECTED_MESSAGE, false, debug)
+
+/** Builds `debug` for the owner and returns undefined for everyone else. */
+function debugFor(deps: Deps, claims: AuthClaims): MakeDebug {
+  const owner = deps.isOwner(claims)
+  return (where, model, err) => (owner ? { where, model, ...errorSummary(err) } : undefined)
+}
 
 async function readJson(request: Request): Promise<Record<string, unknown> | null> {
   const body: unknown = await request.json().catch(() => null)
@@ -93,8 +109,8 @@ function textVerdict(deps: Deps, text: string): Promise<TextVerdict> {
   return checkTextSafety(text, isMockMode(deps.env) ? null : deps.moderation)
 }
 
-function verdictResponse(v: Extract<TextVerdict, { ok: false }>): Response {
-  return v.reason === 'unavailable' ? moderationDown() : textRejected()
+function verdictResponse(v: Extract<TextVerdict, { ok: false }>, debug?: Debug): Response {
+  return v.reason === 'unavailable' ? moderationDown(debug) : textRejected()
 }
 
 /** Name, status, code, OpenAI type/param and a truncated message. Never log prompts, sentences, images or keys. */
@@ -136,7 +152,7 @@ export function isTransient(err: unknown): boolean {
 
 /* ------------------------------------------------------------------ image */
 
-type Attempt = { kind: 'ok'; b64: string; mime: string } | { kind: 'content' } | { kind: 'unavailable' }
+type Attempt = { kind: 'ok'; b64: string; mime: string } | { kind: 'content' } | { kind: 'unavailable'; error?: unknown }
 
 async function attemptImage(deps: Deps, prompt: string, timeoutMs: number): Promise<Attempt> {
   let image: GeneratedImage
@@ -149,7 +165,7 @@ async function attemptImage(deps: Deps, prompt: string, timeoutMs: number): Prom
   const { b64, mime } = image
   const decision = await moderateImage(`data:${mime};base64,${b64}`, deps.moderation)
   if (decision.allowed) return { kind: 'ok', b64, mime }
-  return { kind: isUnavailable(decision) ? 'unavailable' : 'content' }
+  return isUnavailable(decision) ? { kind: 'unavailable', error: decision.error } : { kind: 'content' }
 }
 
 async function saferSentence(deps: Deps, sentence: string, system = REWRITE_SYSTEM): Promise<string> {
@@ -173,6 +189,7 @@ async function saferSentence(deps: Deps, sentence: string, system = REWRITE_SYST
 export async function handleImage(request: Request, deps: Deps): Promise<Response> {
   const gate = await deps.requireSignedIn(request)
   if ('error' in gate) return gate.error
+  const debugOf = debugFor(deps, gate.claims)
 
   const body = await readJson(request)
   if (!body || typeof body.sentence !== 'string' || body.sentence.length > MAX_SENTENCE_RAW) {
@@ -187,7 +204,7 @@ export async function handleImage(request: Request, deps: Deps): Promise<Respons
   }
 
   const verdict = await textVerdict(deps, sentence)
-  if (!verdict.ok) return verdictResponse(verdict)
+  if (!verdict.ok) return verdictResponse(verdict, debugOf('image:text-moderation', MODERATION_MODEL, verdict.error))
 
   if (mock) {
     // SVG is not describable by the real model, so mock pictures carry no signature.
@@ -195,7 +212,7 @@ export async function handleImage(request: Request, deps: Deps): Promise<Respons
   }
 
   const key = getSigningKey(deps.env)
-  if (!key) return notConfigured()
+  if (!key) return notConfigured(debugOf('image:config', imageModel(deps.env), new Error('signing key is not set')))
 
   const spent = await deps.spend(gate.claims, 'picture-telephone-image')
   if (spent) return spent.error
@@ -212,18 +229,20 @@ export async function handleImage(request: Request, deps: Deps): Promise<Respons
     async () => buildSaferPrompt(await saferSentence(deps, sentence, GENTLEST_REWRITE_SYSTEM)),
   ]
 
+  let where = 'image:attempt1'
   try {
     let transientRetried = false
     let lastTransient: unknown = null
     for (let i = 0; i < prompts.length; i++) {
       if (i > 0 && remainingMs() < IMAGE_MIN_CALL_MS) break
+      where = `image:attempt${i + 1}`
       const prompt = await prompts[i]()
       let result: Attempt | null = null
       for (let tries = 0; tries < 2 && !result; tries++) {
         const timeoutMs = Math.min(IMAGE_CALL_TIMEOUT_MS, remainingMs())
         if (timeoutMs < IMAGE_MIN_CALL_MS) {
           if (lastTransient) throw lastTransient
-          return fail(422, 'IMAGE_REJECTED', IMAGE_REJECTED_MESSAGE)
+          return imageRejected(debugOf('image:budget', imageModel(deps.env)))
         }
         try {
           result = await attemptImage(deps, prompt, timeoutMs)
@@ -236,17 +255,17 @@ export async function handleImage(request: Request, deps: Deps): Promise<Respons
         }
       }
       if (!result) throw lastTransient
-      if (result.kind === 'unavailable') return moderationDown()
+      if (result.kind === 'unavailable') return moderationDown(debugOf('image:moderation', MODERATION_MODEL, result.error))
       if (result.kind === 'ok') {
         const signature = signImage(Buffer.from(result.b64, 'base64'), key)
         return json({ image: `data:${result.mime};base64,${result.b64}`, signature, mock: false })
       }
       // content: ease the prompt and go again
     }
-    return fail(422, 'IMAGE_REJECTED', IMAGE_REJECTED_MESSAGE)
+    return imageRejected(debugOf('image:rejected', imageModel(deps.env)))
   } catch (err) {
     logFailure('image', err)
-    return upstream()
+    return upstream(debugOf(where, imageModel(deps.env), err))
   }
 }
 
@@ -255,6 +274,7 @@ export async function handleImage(request: Request, deps: Deps): Promise<Respons
 export async function handleDescribe(request: Request, deps: Deps): Promise<Response> {
   const gate = await deps.requireSignedIn(request)
   if ('error' in gate) return gate.error
+  const debugOf = debugFor(deps, gate.claims)
 
   const body = await readJson(request)
   if (!body || !isKnownPersona(body.personalityId)) return badRequest('Unknown player.')
@@ -268,7 +288,7 @@ export async function handleDescribe(request: Request, deps: Deps): Promise<Resp
 
   if (!parsed) return badRequest('A picture is required.')
   const key = getSigningKey(deps.env)
-  if (!key) return notConfigured()
+  if (!key) return notConfigured(debugOf('describe:config', TEXT_MODEL, new Error('signing key is not set')))
   if (!verifyImage(parsed.bytes, body.signature, key)) {
     return fail(403, 'IMAGE_NOT_SIGNED', 'That picture did not come from this game.')
   }
@@ -291,11 +311,11 @@ export async function handleDescribe(request: Request, deps: Deps): Promise<Resp
         }),
       check: text => textVerdict(deps, text),
     })
-    if (!outcome.ok) return moderationDown()
+    if (!outcome.ok) return moderationDown(debugOf('describe:moderation', MODERATION_MODEL, outcome.error))
     return json({ text: outcome.text, fallback: outcome.fallback })
   } catch (err) {
     logFailure('describe', err)
-    return upstream()
+    return upstream(debugOf('describe:model', TEXT_MODEL, err))
   }
 }
 
@@ -304,6 +324,7 @@ export async function handleDescribe(request: Request, deps: Deps): Promise<Resp
 export async function handleStarter(request: Request, deps: Deps): Promise<Response> {
   const gate = await deps.requireSignedIn(request)
   if ('error' in gate) return gate.error
+  const debugOf = debugFor(deps, gate.claims)
 
   if (isMockMode(deps.env)) return json({ text: randomStarter(deps.random), mock: true })
 
@@ -311,7 +332,8 @@ export async function handleStarter(request: Request, deps: Deps): Promise<Respo
   if (spent) return spent.error
 
   // Curated sentences are hand-written and trusted, so they are the safe fallback.
-  const curated = () => json({ text: randomStarter(deps.random), fallback: true })
+  const curated = (debug?: Debug) =>
+    json(debug ? { text: randomStarter(deps.random), fallback: true, debug } : { text: randomStarter(deps.random), fallback: true })
   try {
     const theme = STARTER_THEMES[Math.floor(deps.random() * STARTER_THEMES.length)]
     const raw = await deps.completeText({
@@ -323,10 +345,13 @@ export async function handleStarter(request: Request, deps: Deps): Promise<Respo
     const text = cleanDescription(raw)
     if (!text) return curated()
     const verdict = await textVerdict(deps, text)
-    return verdict.ok ? json({ text, fallback: false }) : curated()
+    if (verdict.ok) return json({ text, fallback: false })
+    return curated(
+      verdict.reason === 'unavailable' ? debugOf('starter:moderation', MODERATION_MODEL, verdict.error) : undefined
+    )
   } catch (err) {
     logFailure('starter', err)
-    return curated()
+    return curated(debugOf('starter', TEXT_MODEL, err))
   }
 }
 

@@ -29,7 +29,7 @@ export function fallbackLineFor(personalityId: string, seed: number): string {
 
 export type DescribeOutcome =
   | { ok: true; text: string; fallback: boolean }
-  | { ok: false; reason: 'unavailable' }
+  | { ok: false; reason: 'unavailable'; error?: unknown }
 
 export interface DescribeDeps {
   /** Ask the model; `extra` is appended to the system prompt on the retry. Throws on upstream failure. */
@@ -49,7 +49,7 @@ export async function describeWithPersona(personalityId: string, deps: DescribeD
     if (!cleaned) continue
     const verdict = await deps.check(cleaned)
     if (verdict.ok) return { ok: true, text: cleaned, fallback: false }
-    if (verdict.reason === 'unavailable') return { ok: false, reason: 'unavailable' }
+    if (verdict.reason === 'unavailable') return { ok: false, reason: 'unavailable', error: verdict.error }
   }
   return { ok: true, text: fallbackLineFor(personalityId, deps.seed), fallback: true }
 }

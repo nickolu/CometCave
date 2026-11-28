@@ -46,6 +46,7 @@ function setup(over: Partial<Deps> = {}, opts: { textMods?: Mod[]; imageMods?: M
   const deps: Deps = {
     env: { NODE_ENV: 'test', PICTURE_TELEPHONE_SIGNING_KEY: KEY },
     requireSignedIn: async () => ({ claims }),
+    isOwner: () => false,
     spend,
     moderation: async input => {
       const r = next(Array.isArray(input) ? imageMods : textMods)
@@ -434,5 +435,62 @@ describe('moderate route', () => {
     const s = setup()
     expect((await handleModerate(req({ text: 'x'.repeat(201) }), s.deps)).status).toBe(400)
     expect((await handleModerate(req({}), s.deps)).status).toBe(400)
+  })
+})
+
+describe('owner-only debug', () => {
+  const SENTINEL = 'SENTINEL-sentence-xyzzy'
+  const owner: Partial<Deps> = { isOwner: () => true }
+  const apiErr = (message: string) => Object.assign(new Error(message), { status: 400, code: 'invalid_image', type: 'invalid_request_error' })
+
+  it('adds debug to UPSTREAM for the owner without leaking the sentence', async () => {
+    const generateImage = vi.fn(async () => {
+      throw apiErr(`bad request ${'x'.repeat(500)}`)
+    })
+    const s = setup({ ...owner, generateImage })
+    const res = await handleImage(req({ sentence: SENTINEL }), s.deps)
+    const body = await res.json()
+    expect(res.status).toBe(502)
+    expect(body.code).toBe('UPSTREAM')
+    expect(body.debug).toMatchObject({ where: 'image:attempt1', model: 'gpt-image-1', status: 400, code: 'invalid_image' })
+    expect(body.debug.message.length).toBeLessThanOrEqual(300)
+    expect(JSON.stringify(body)).not.toContain(SENTINEL)
+  })
+
+  it('adds debug with the underlying error when moderation is unavailable', async () => {
+    const s = setup(owner, { imageMods: ['throw'] })
+    const res = await handleImage(req({ sentence: SENTINEL }), s.deps)
+    const body = await res.json()
+    expect(body.code).toBe('MODERATION_UNAVAILABLE')
+    expect(body.debug).toMatchObject({ where: 'image:moderation', message: 'moderation down' })
+    expect(JSON.stringify(body)).not.toContain(SENTINEL)
+  })
+
+  it('adds debug on describe and starter failures', async () => {
+    const complete = vi.fn(async () => {
+      throw apiErr('model broke')
+    })
+    const d = setup(owner, {})
+    d.deps.completeText = complete
+    const png = Buffer.from('fake jpeg bytes for tests')
+    const sig = signImage(png, KEY)
+    const dres = await handleDescribe(req({ personalityId: 'literal-lou', image: JPEG_URL, signature: sig }), d.deps)
+    const dbody = await dres.json()
+    expect(dres.status).toBe(502)
+    expect(dbody.debug).toMatchObject({ where: 'describe:model', status: 400 })
+    const sres = await handleStarter(req({}), d.deps)
+    expect((await sres.json()).debug).toMatchObject({ where: 'starter', message: 'model broke' })
+  })
+
+  it('gives non-owners exactly the old responses', async () => {
+    const generateImage = vi.fn(async () => {
+      throw apiErr('boom')
+    })
+    const s = setup({ generateImage })
+    const body = await (await handleImage(req({ sentence: SENTINEL }), s.deps)).json()
+    expect(body).toEqual({ error: 'The artist got stuck. Try again.', code: 'UPSTREAM', retryable: true })
+    const m = setup({}, { imageMods: ['throw'] })
+    const mbody = await (await handleImage(req({ sentence: SENTINEL }), m.deps)).json()
+    expect(mbody.debug).toBeUndefined()
   })
 })

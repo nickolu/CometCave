@@ -3,6 +3,7 @@ import { generateText } from 'ai'
 import OpenAI from 'openai'
 
 import { requireSignedIn, spendForClaims } from '@/lib/api/ai-gate'
+import { isOwnerEmail } from '@/lib/auth/owner'
 import { getImageGenerationDisableReason, isImageGenerationAllowed } from '@/lib/utils'
 
 import { TEXT_MODEL } from '../safety/config'
@@ -20,6 +21,7 @@ export function realDeps(): Deps {
       const gate = await requireSignedIn(request)
       return gate
     },
+    isOwner: claims => isOwnerEmail(claims.email),
     async spend(claims, feature) {
       const res = await spendForClaims(claims, feature)
       return 'error' in res ? res : null

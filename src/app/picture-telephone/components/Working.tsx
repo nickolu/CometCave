@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { ChunkyButton } from '@/components/ui/chunky-button'
 
@@ -12,6 +12,30 @@ interface WorkingProps {
   emoji?: string
   error: WorkError | null
   onRetry: () => void
+}
+
+/** Owner-only error details: selectable monospace text plus a Copy button. */
+function DebugBlock({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = () => {
+    navigator.clipboard
+      ?.writeText(text)
+      .then(() => setCopied(true))
+      .catch(() => setCopied(false))
+  }
+  return (
+    <div className="mx-auto mt-3 flex w-full max-w-md flex-col items-center gap-2">
+      <pre
+        data-testid="pt-debug"
+        className="w-full select-text whitespace-pre-wrap break-all rounded border border-white/20 bg-black/30 p-2 text-left font-mono text-xs"
+      >
+        {text}
+      </pre>
+      <button type="button" onClick={copy} className="rounded border border-white/30 px-3 py-1 text-xs">
+        {copied ? 'Copied' : 'Copy'}
+      </button>
+    </div>
+  )
 }
 
 /** Says who is busy and with what, never what is on the page. */
@@ -40,6 +64,7 @@ export function Working({ kind, name, emoji, error, onRetry }: WorkingProps) {
         </h2>
         {error ? <p className="pt-sub">{error.message || 'Something went wrong. Try again.'}</p> : <div className="pt-spinner" aria-hidden />}
       </div>
+      {error?.debug && <DebugBlock text={error.debug} />}
       {error && (
         <div className="pt-actions justify-center">
           <ChunkyButton size="lg" onClick={onRetry}>
