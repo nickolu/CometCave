@@ -31,3 +31,5 @@ Rejected input is free: credits are spent only after the sentence passes layers 
 ## Tunables
 
 `safety/config.ts`: moderation thresholds, timeouts, image size/quality/compression, `moderate` rate limit (60 per hour per user), request caps. `safety/blocklist.ts`: the term list (slurs are left to the moderation model on purpose; extend if playtests show gaps). `safety/personas.ts`: persona prompts.
+
+Art style: `safety/prompt.ts` (`MEDIA` list, quick-sketch and abstraction text; bump `STYLE_VERSION` when changing it).
