@@ -23,10 +23,11 @@ export const MODERATION_THRESHOLDS: Readonly<Record<string, number>> = {
   'self-harm/instructions': 0.05,
 }
 
-// TODO: gpt-image-1 may retire around Dec 2026. Move to the cheapest current
-// GPT Image model (for example gpt-image-1-mini) by setting the env var; no
-// code change needed.
-export const DEFAULT_IMAGE_MODEL = 'gpt-image-1'
+// gpt-image-1 was shut down on 2026-10-23. PICTURE_TELEPHONE_IMAGE_MODEL, when
+// set, is tried before these; a model the API reports as missing falls through
+// to the next one.
+export const DEFAULT_IMAGE_MODEL = 'gpt-image-2'
+export const IMAGE_MODEL_FALLBACKS: readonly string[] = ['gpt-image-2', 'gpt-image-2.6-flare', 'gpt-image-1-mini']
 export const IMAGE_SIZE = '1024x1024'
 export const IMAGE_QUALITY = 'low'
 export const IMAGE_FORMAT = 'jpeg'
