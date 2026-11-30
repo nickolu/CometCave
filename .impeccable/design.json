@@ -1,0 +1,898 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-12T05:40:54Z",
+  "title": "Design System: CometCave",
+  "extensions": {
+    "colorMeta": {
+      "comet-mint": {
+        "role": "primary",
+        "displayName": "Comet Mint",
+        "canonical": "#00ffc2",
+        "tonalRamp": [
+          "#002018",
+          "#003b2e",
+          "#005740",
+          "#006b54",
+          "#00b38a",
+          "#00e6ad",
+          "#00ffc2",
+          "#7dfce0"
+        ]
+      },
+      "signal-cyan": {
+        "role": "secondary",
+        "displayName": "Signal Cyan",
+        "canonical": "#14d1ff",
+        "tonalRamp": [
+          "#001e2b",
+          "#003544",
+          "#004d66",
+          "#006b8f",
+          "#0a9fcc",
+          "#14d1ff",
+          "#90e8ff",
+          "#d6f6ff"
+        ]
+      },
+      "ember-gold": {
+        "role": "tertiary",
+        "displayName": "Ember Gold",
+        "canonical": "#ffba20",
+        "tonalRamp": [
+          "#2c2000",
+          "#3e2e00",
+          "#5c4800",
+          "#8a6c00",
+          "#c99400",
+          "#ffba20",
+          "#ffe08a",
+          "#fff3cc"
+        ]
+      },
+      "alert-coral": {
+        "role": "error",
+        "displayName": "Alert Coral",
+        "canonical": "#ff5449",
+        "tonalRamp": [
+          "#410002",
+          "#690005",
+          "#93000a",
+          "#b3261e",
+          "#d93a30",
+          "#ff5449",
+          "#ffb4ab",
+          "#ffdad6"
+        ]
+      },
+      "cave-ink": {
+        "role": "neutral",
+        "displayName": "Cave Ink",
+        "canonical": "#0a0b14",
+        "tonalRamp": [
+          "#080916",
+          "#0a0b14",
+          "#0e0f1a",
+          "#101220",
+          "#141624",
+          "#1a1c2e",
+          "#1e2038",
+          "#262842"
+        ]
+      },
+      "cave-floor": {
+        "role": "neutral",
+        "displayName": "Cave Floor",
+        "canonical": "#080916",
+        "tonalRamp": [
+          "#080916",
+          "#0a0b14",
+          "#0e0f1a",
+          "#101220",
+          "#141624",
+          "#1a1c2e",
+          "#1e2038",
+          "#262842"
+        ]
+      },
+      "surface-variant": {
+        "role": "neutral",
+        "displayName": "Card Slab",
+        "canonical": "#1a1c2e",
+        "tonalRamp": [
+          "#080916",
+          "#0a0b14",
+          "#0e0f1a",
+          "#101220",
+          "#141624",
+          "#1a1c2e",
+          "#1e2038",
+          "#262842"
+        ]
+      },
+      "surface-container-high": {
+        "role": "neutral",
+        "displayName": "Raised Panel",
+        "canonical": "#1e2038",
+        "tonalRamp": [
+          "#080916",
+          "#0a0b14",
+          "#0e0f1a",
+          "#101220",
+          "#141624",
+          "#1a1c2e",
+          "#1e2038",
+          "#262842"
+        ]
+      },
+      "on-surface": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#e4e1d6",
+        "tonalRamp": [
+          "#1a1c2e",
+          "#2e3044",
+          "#484a5e",
+          "#6b6d80",
+          "#8f91a3",
+          "#c4c5d0",
+          "#e4e1d6",
+          "#f4f2ea"
+        ]
+      },
+      "on-surface-variant": {
+        "role": "neutral",
+        "displayName": "Bone Dim",
+        "canonical": "#c4c5d0",
+        "tonalRamp": [
+          "#1a1c2e",
+          "#2e3044",
+          "#484a5e",
+          "#6b6d80",
+          "#8f91a3",
+          "#c4c5d0",
+          "#e4e1d6",
+          "#f4f2ea"
+        ]
+      },
+      "outline": {
+        "role": "neutral",
+        "displayName": "Outline",
+        "canonical": "#484a5e",
+        "tonalRamp": [
+          "#1a1c2e",
+          "#2e3044",
+          "#484a5e",
+          "#6b6d80",
+          "#8f91a3",
+          "#c4c5d0",
+          "#e4e1d6",
+          "#f4f2ea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title. On the hero it carries a 4px solid Cave Floor drop shadow."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section heads and card titles; pairs with a 32px filled gold icon."
+      },
+      "body-lg": {
+        "displayName": "Body Large",
+        "purpose": "Hero subtitle and answer-option text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and dialog copy. Tile descriptions step down to 14px."
+      },
+      "label": {
+        "displayName": "Label Caps",
+        "purpose": "Every button, nav item, pill and badge. Uppercase, tracked Lexend; buttons widen tracking to 0.1em."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 8px 0 0 var(--surface-container-lowest)",
+        "purpose": "Game tiles and content cards. Press offset 8px."
+      },
+      {
+        "name": "hero",
+        "value": "0 12px 0 0 var(--surface-container-lowest)",
+        "purpose": "Hero panel, question cards, side nav, dialogs. Press offset 12px."
+      },
+      {
+        "name": "button",
+        "value": "0 6px 0 0 var(--surface-container-lowest)",
+        "purpose": "Primary and secondary buttons, top nav bar. Press offset 6px."
+      },
+      {
+        "name": "button-sm",
+        "value": "0 4px 0 0 var(--surface-container-lowest)",
+        "purpose": "Pills, score chips, answer options, exit and utility buttons. Press offset 4px."
+      },
+      {
+        "name": "pressed",
+        "value": "none",
+        "purpose": "Active state of any chunky surface, paired with translateY(offset)."
+      },
+      {
+        "name": "glow-primary",
+        "value": "0 0 20px rgba(0, 255, 194, 0.4)",
+        "purpose": "Mint hover and focus, active progress segment, active block nav pill."
+      },
+      {
+        "name": "glow-secondary",
+        "value": "0 0 15px rgba(20, 209, 255, 0.2)",
+        "purpose": "Cyan hover glow."
+      },
+      {
+        "name": "glow-tertiary",
+        "value": "0 0 15px rgba(255, 186, 32, 0.25)",
+        "purpose": "Gold glow for reward moments."
+      },
+      {
+        "name": "glow-error",
+        "value": "0 0 15px rgba(255, 84, 73, 0.3)",
+        "purpose": "Coral glow for error state."
+      },
+      {
+        "name": "rim-top",
+        "value": "inset 0 2px 4px rgba(255, 255, 255, 0.05)",
+        "purpose": "Lit top edge on tracks and panels."
+      },
+      {
+        "name": "rim-inset-deep",
+        "value": "inset 0 4px 10px rgba(0, 0, 0, 0.5)",
+        "purpose": "Sunken wells: empty progress segments, recessed inputs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "transform 0.1s ease, box-shadow 0.1s ease",
+        "purpose": "The chunky press-down on every pressable surface."
+      },
+      {
+        "name": "control",
+        "value": "all 0.15s ease-out",
+        "purpose": "Nav pills and answer options changing state."
+      },
+      {
+        "name": "lift",
+        "value": "transform 0.2s",
+        "purpose": "Interactive card hover lift of 8px."
+      },
+      {
+        "name": "segment",
+        "value": "all 0.3s",
+        "purpose": "Progress segment fill."
+      },
+      {
+        "name": "route",
+        "value": "≤200ms cross-fade",
+        "purpose": "The shell's only route transition. No splash."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration: 0.01ms; transition-duration: 0.01ms (global)",
+        "purpose": "Everything collapses under prefers-reduced-motion; hover and press translates are also suppressed with motion-reduce:."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "shop-collapse",
+        "value": "560px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "container-max",
+        "value": "1400px"
+      }
+    ],
+    "scopedWorlds": {
+      "paper-stage": {
+        "name": "Paper Stage",
+        "scope": ".paper-stage",
+        "surface": "src/app/tap-tap-adventure",
+        "tokenSource": "src/app/globals.css (.paper-stage block; the trailing 'Poster paint' block holds the final flat and nightfall values)",
+        "idea": "A Victorian paper toy theatre that owns the whole window: a peacock-blue and gilt proscenium framing a cobalt night, painted card flats that slide in from the wings on every step, the people as cut-outs on sticks, every panel a playbill hanging in the wings.",
+        "colors": {
+          "ps-lacquer": {
+            "value": "#22668a",
+            "role": "house",
+            "displayName": "Peacock Lacquer",
+            "purpose": "Proscenium side posts and the pelmet."
+          },
+          "ps-lacquer-deep": {
+            "value": "#164a66",
+            "role": "house",
+            "displayName": "Lacquer Deep",
+            "purpose": "Hover fill on brass-outlined controls and ticket stubs."
+          },
+          "ps-lacquer-ink": {
+            "value": "#0c2436",
+            "role": "house",
+            "displayName": "Lacquer Ink",
+            "purpose": "Top band, wings at 70%, apron, footlights row, foe cut-outs, the deep half of the card shadow."
+          },
+          "ps-brass": {
+            "value": "#d9a441",
+            "role": "house",
+            "displayName": "Gilt Brass",
+            "purpose": "Brass plates, the proscenium's 5px inner trim, the pelmet rule."
+          },
+          "ps-brass-light": {
+            "value": "#f2d27a",
+            "role": "house",
+            "displayName": "Brass Light",
+            "purpose": "Type on the dark house (stubs, placards, log heading, Cave door) and the daytime sun."
+          },
+          "ps-brass-deep": {
+            "value": "#8a6420",
+            "role": "house",
+            "displayName": "Brass Deep",
+            "purpose": "4px band borders, stub and plate edges, scrollbar, the cut-out's stick."
+          },
+          "ps-cobalt": {
+            "value": "#141c4a",
+            "role": "house",
+            "displayName": "Cobalt Night",
+            "purpose": "The backcloth at nightfall."
+          },
+          "ps-cobalt-deep": {
+            "value": "#0c1030",
+            "role": "house",
+            "displayName": "Cobalt Deep",
+            "purpose": "Proscenium floor behind the flats."
+          },
+          "ps-house": {
+            "value": "#0a0b16",
+            "role": "house",
+            "displayName": "The House",
+            "purpose": "Window fill, sheet scrim at 55%, the flats' thickness at 45%."
+          },
+          "ps-playbill": {
+            "value": "#f1e4c3",
+            "role": "paper",
+            "displayName": "Playbill",
+            "purpose": "The only surface that carries body text; every sheet, drawer, dialog, name bill, the moon."
+          },
+          "ps-playbill-edge": {
+            "value": "#d9c89a",
+            "role": "paper",
+            "displayName": "Playbill Edge",
+            "purpose": "First 3px of the card shadow; the paper placard's border."
+          },
+          "ps-playbill-shade": {
+            "value": "#e3d3a8",
+            "role": "paper",
+            "displayName": "Playbill Shade",
+            "purpose": "Second paper tone for wells inside a sheet."
+          },
+          "ps-ink": {
+            "value": "#2b1a10",
+            "role": "paper",
+            "displayName": "Ink",
+            "purpose": "Text, every 2px border on paper, ink buttons, hero and party cut-outs (--ps-cutout)."
+          },
+          "ps-ink-soft": {
+            "value": "#5c4a3a",
+            "role": "paper",
+            "displayName": "Ink Soft",
+            "purpose": "Secondary text, captions, ink-button hover. Never gray."
+          },
+          "ps-ink-faint": {
+            "value": "#8a7a66",
+            "role": "paper",
+            "displayName": "Ink Faint",
+            "purpose": "Tertiary text and disabled ledger lines."
+          },
+          "ps-stamp-red": {
+            "value": "#b3261e",
+            "role": "stamp",
+            "displayName": "Stamp Red",
+            "purpose": "Losses, danger buttons, warnings, badges; also the caret and paper selection colour."
+          },
+          "ps-stamp-green": {
+            "value": "#2f7a4e",
+            "role": "stamp",
+            "displayName": "Stamp Green",
+            "purpose": "Gains, the hero's HP bar."
+          },
+          "ps-stamp-blue": {
+            "value": "#27518a",
+            "role": "stamp",
+            "displayName": "Stamp Blue",
+            "purpose": "Informational tags (choices, defending, shield)."
+          },
+          "ps-stamp-violet": {
+            "value": "#6b3fa0",
+            "role": "stamp",
+            "displayName": "Stamp Violet",
+            "purpose": "Rarity and enemy abilities."
+          },
+          "ps-stamp-gold": {
+            "value": "#a8731a",
+            "role": "stamp",
+            "displayName": "Stamp Gold",
+            "purpose": "Boss, shop, combo and reward tags."
+          },
+          "ps-footlight": {
+            "value": "var(--ds-primary)",
+            "role": "primary",
+            "displayName": "Footlight (Comet Mint)",
+            "purpose": "The WALK bar and nothing else inside the theatre."
+          }
+        },
+        "regionFlats": {
+          "order": [
+            "sky",
+            "far",
+            "mid",
+            "near",
+            "ground"
+          ],
+          "regions": {
+            "green_meadows": [
+              "#5fb4e6",
+              "#74b84a",
+              "#4e9a3a",
+              "#2f7a2a",
+              "#8a5a2e"
+            ],
+            "dark_forest": [
+              "#2e4a66",
+              "#1f6a4a",
+              "#155238",
+              "#0d3a27",
+              "#3a2718"
+            ],
+            "crystal_caves": [
+              "#241f5a",
+              "#7b5ce6",
+              "#5a3fc0",
+              "#3b2a8a",
+              "#1c1a3a"
+            ],
+            "scorched_wastes": [
+              "#f2a24a",
+              "#d9662a",
+              "#b5461a",
+              "#8a2f12",
+              "#5a2a10"
+            ],
+            "frozen_peaks": [
+              "#8fd0f5",
+              "#a9d6ee",
+              "#6fa8cc",
+              "#4a84ab",
+              "#e8f4fb"
+            ],
+            "shadow_realm": [
+              "#2c1548",
+              "#5e2f7a",
+              "#43205c",
+              "#2a1240",
+              "#120a1a"
+            ],
+            "sky_citadel": [
+              "#4aa3f0",
+              "#eaf3ff",
+              "#b9d4f2",
+              "#87b0e0",
+              "#5f8fc6"
+            ],
+            "abyssal_depths": [
+              "#073a5c",
+              "#0f6a8e",
+              "#0b5070",
+              "#073a55",
+              "#041a2a"
+            ],
+            "celestial_throne": [
+              "#ffd97a",
+              "#ffc14a",
+              "#f0a52a",
+              "#d98a1a",
+              "#b07a1a"
+            ],
+            "sunken_ruins": [
+              "#3f9a9a",
+              "#2f8080",
+              "#1f6565",
+              "#144a4a",
+              "#113535"
+            ],
+            "volcanic_forge": [
+              "#4a1a10",
+              "#ff7a2a",
+              "#e04a1a",
+              "#9a2a10",
+              "#4a1a0a"
+            ]
+          },
+          "default": "green_meadows"
+        },
+        "timeOfDay": {
+          "morning": "rgba(255, 220, 160, 0.18)",
+          "midday": "rgba(255, 255, 255, 0)",
+          "afternoon": "rgba(255, 170, 90, 0.16)",
+          "nightfall": "rgba(13, 22, 64, 0.35) with --ps-sky: var(--ps-cobalt)"
+        },
+        "typography": {
+          "playbill": {
+            "fontFamily": "Abril Fatface, serif",
+            "fontWeight": 400,
+            "textTransform": "uppercase",
+            "sizes": {
+              "title-sm": "0.875rem / tracking 0.1em",
+              "title-md": "1.125rem / tracking 0.1em",
+              "title-lg": "1.5rem → 1.875rem at sm / tracking 0.025em",
+              "figure": "1rem → 1.5rem at md, tabular",
+              "walk": "1.25rem → 1.875rem at md",
+              "stub": "0.875rem vertical, 0.75rem horizontal",
+              "name-bill": "0.75rem"
+            },
+            "purpose": "Titles, names, figures. One weight; nothing is bolded. Scene headlines are the one normal-case use."
+          },
+          "label": {
+            "fontFamily": "Lexend, sans-serif",
+            "fontWeight": 700,
+            "fontSize": "0.75rem",
+            "letterSpacing": "0.1em",
+            "textTransform": "uppercase",
+            "purpose": "PlaybillCaption, Stamp, Placard, PaperButton, sub-tabs, the WALK sub-line, the Cave door."
+          },
+          "body": {
+            "fontFamily": "Be Vietnam Pro, Arial, sans-serif",
+            "sizes": {
+              "story": "1rem",
+              "panel": "0.875rem",
+              "ledger": "0.75rem"
+            },
+            "purpose": "Everything read. Never smaller than 0.75rem; secondary text is Ink Soft."
+          }
+        },
+        "shadows": [
+          {
+            "name": "ps-paper",
+            "value": "0 3px 0 0 var(--ps-playbill-edge), 0 6px 0 0 var(--ps-lacquer-ink)",
+            "purpose": "A playbill sheet's own card thickness. The flat variant has none."
+          },
+          {
+            "name": "ps-brass-engrave",
+            "value": "inset 0 2px 0 0 var(--ps-brass-light), inset 0 -2px 0 0 var(--ps-brass-deep)",
+            "purpose": "Brass plates: engraved, not lifted."
+          },
+          {
+            "name": "ps-footlight-glow",
+            "value": "0 0 28px rgba(0, 255, 194, 0.45)",
+            "purpose": "The footlights' pulse while auto-walking; steady under reduced motion."
+          },
+          {
+            "name": "ps-flat-thickness",
+            "value": "SVG copy translated 5 units down, fill var(--ps-house) at 45%; painted copy stroked 4 units var(--ps-playbill) at 70% (paint-order stroke)",
+            "purpose": "Every scenery flat is drawn twice: thickness below, paper rim on the cut edge."
+          }
+        ],
+        "motion": [
+          {
+            "name": "ps-slide",
+            "value": "220ms cubic-bezier(0.16, 1, 0.3, 1) from translateX(±12%) at 40% opacity",
+            "purpose": "Flats slide in from the wings on a region change: far and near from the left, mid from the right."
+          },
+          {
+            "name": "ps-step-nudge",
+            "value": "transform 200ms ease-out, near flat −6px per step (mod 4)",
+            "purpose": "Walking reads as walking."
+          },
+          {
+            "name": "ps-rock",
+            "value": "420ms cubic-bezier(0.16, 1, 0.3, 1), rotate −6° then +5°, origin 50% 100%",
+            "purpose": "A cut-out rocks on its stick when it speaks or strikes."
+          },
+          {
+            "name": "ps-print-in",
+            "value": "150ms cubic-bezier(0.16, 1, 0.3, 1) from translateY(10px) at 0 opacity",
+            "purpose": "New bills and drawers print onto the stage."
+          },
+          {
+            "name": "ps-stamp",
+            "value": "320ms cubic-bezier(0.16, 1, 0.3, 1) from scale(1.6) rotate(−8°) to scale(1) rotate(−3°)",
+            "purpose": "A stamp lands on paper (deltas, ceremonies)."
+          },
+          {
+            "name": "ps-footlight-pulse",
+            "value": "900ms ease-in-out infinite, adds the footlight glow at 50%",
+            "purpose": "WALK while holding to auto-walk."
+          },
+          {
+            "name": "ps-paper-press",
+            "value": "transform 100ms, translateY(2px), no shadow",
+            "purpose": "PaperButton press travel."
+          },
+          {
+            "name": "reduced-motion",
+            "value": "every ps-* animation: none; pulse becomes a steady glow; press and hover translates suppressed with motion-reduce:",
+            "purpose": "Flats cut, cut-outs hold, the Day · km caption carries the change."
+          }
+        ],
+        "breakpoints": [
+          {
+            "name": "md (house grid, docked drawer, footlights row)",
+            "value": "768px"
+          },
+          {
+            "name": "lg (wider wings: 260px / 210px; docked drawer 480px)",
+            "value": "1024px"
+          },
+          {
+            "name": "phone foot cluster",
+            "value": "stubs 54px; plate and WALK stacked above; sheet bottom offset calc(54px + 64px + 58px)"
+          }
+        ],
+        "rules": [
+          {
+            "name": "The Footlights Rule",
+            "body": "Inside the theatre Comet Mint is the WALK bar and nothing else; a primary action on paper is an ink PaperButton, and paying is brass. In the foyer, one mint ChunkyButton per screen. Mint focus outlines are the cave's and do not count.",
+            "section": "colors"
+          },
+          {
+            "name": "The Four Materials Rule",
+            "body": "Everything the player sees is playbill paper, brass, lacquer and the dark house, or stamp ink. Text sits only on paper; lacquer never fills a panel; numbers worth a glance sit on brass.",
+            "section": "colors"
+          },
+          {
+            "name": "The Stacked Card Rule",
+            "body": "Depth is card thickness, not light: a paper sheet casts its own edge (3px Playbill Edge over 6px Lacquer Ink), a flat is drawn twice with a darker copy below and a pale rim on the cut, and nothing blurs or glows except the footlights. A paper button presses 2px with no shadow; the cave's shadow-means-pressable rule stops at the proscenium.",
+            "section": "elevation"
+          },
+          {
+            "name": "The Printer's Ink Rule",
+            "body": "Colour on paper is a stamp: bordered, tilted, in one of five inks, never a filled chip and never a gradient. Progress is a thin Ink-at-20% track with a stamp-ink fill.",
+            "section": "colors"
+          },
+          {
+            "name": "The Nightfall Rule",
+            "body": "By day each region paints its own backcloth; at nightfall the sky is Cobalt Night itself and the flats keep their paint under a 35% cobalt gel. Night is a change of backcloth, not a dimmer.",
+            "section": "colors"
+          },
+          {
+            "name": "The House Never Reflows Rule",
+            "body": "The window is the theatre: 100dvh, no page scroll, the wings and the apron scroll inside themselves. A drawer docks in the right wing on desktop (the proscenium yields width; slice-fitted flats do not jump) or rises as a sheet on phones with WALK still under it.",
+            "section": "layout"
+          }
+        ]
+      }
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one press color. Mint pill with a 6px floor shadow that collapses on press; glows on hover.",
+      "html": "<button class=\"ds-btn-primary ds-press\">Play now</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 24px; border: none; border-radius: 9999px; background: var(--primary-container); color: var(--on-primary-container); font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-button); transition: transform 0.1s ease, box-shadow 0.1s ease; } .ds-btn-primary:hover { box-shadow: var(--shadow-button), var(--shadow-glow-primary); } .ds-btn-primary:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-btn-primary:active { box-shadow: none; transform: translateY(var(--press-offset-button)); } .ds-btn-primary:disabled { opacity: .5; pointer-events: none; } @media (prefers-reduced-motion: reduce) { .ds-press:active { transform: none; } }"
+    },
+    {
+      "name": "Hero Button",
+      "kind": "button",
+      "refersTo": "button-primary-hero",
+      "description": "The home hero's single call to action. Same mint pill at 56px with 16px type.",
+      "html": "<button class=\"ds-btn-hero ds-press\">Play now</button>",
+      "css": ".ds-btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 56px; padding: 0 40px; border: none; border-radius: 9999px; background: var(--primary-container); color: var(--on-primary-container); font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow-button); transition: transform 0.1s ease, box-shadow 0.1s ease; } .ds-btn-hero:hover { box-shadow: var(--shadow-button), var(--shadow-glow-primary); } .ds-btn-hero:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-btn-hero:active { box-shadow: none; transform: translateY(var(--press-offset-button)); } @media (prefers-reduced-motion: reduce) { .ds-press:active { transform: none; } }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Signal Cyan pill for the second action: cancel, back, view more.",
+      "html": "<button class=\"ds-btn-secondary ds-press\">Cancel</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 24px; border: none; border-radius: 9999px; background: var(--secondary-container); color: var(--on-secondary-container); font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-button); transition: transform 0.1s ease, box-shadow 0.1s ease; } .ds-btn-secondary:hover { box-shadow: var(--shadow-button), var(--shadow-glow-secondary); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-btn-secondary:active { box-shadow: none; transform: translateY(var(--press-offset-button)); } @media (prefers-reduced-motion: reduce) { .ds-press:active { transform: none; } }"
+    },
+    {
+      "name": "Exit Button",
+      "kind": "button",
+      "refersTo": "button-exit",
+      "description": "The shared 'back to the cave' affordance. Raised neutral pill with coral text and a 4px shadow.",
+      "html": "<button class=\"ds-btn-exit ds-press\">Exit</button>",
+      "css": ".ds-btn-exit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 24px; border: none; border-radius: 9999px; background: var(--surface-container-high); color: var(--ds-error); font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; cursor: pointer; box-shadow: var(--shadow-button-sm); transition: transform 0.1s ease, box-shadow 0.1s ease; } .ds-btn-exit:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-btn-exit:active { box-shadow: none; transform: translateY(var(--press-offset-button-sm)); } @media (prefers-reduced-motion: reduce) { .ds-press:active { transform: none; } }"
+    },
+    {
+      "name": "Game Tile",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Interactive ChunkyCard as used on the Arcade Floor: slab, 4px floor border, lit top rim, 8px shadow, mint corner glow, lifts on hover.",
+      "html": "<a class=\"ds-tile\" href=\"#\"><span class=\"ds-tile-glow\"></span><span class=\"ds-tile-icon\"><svg width=\"32\" height=\"32\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 6h2v14h14v2H4zm4-4h14v16H8zm7 10.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-.8-1.2h1.6v-.4c0-.6.3-.9.9-1.3.9-.6 1.5-1.2 1.5-2.3 0-1.5-1.2-2.5-3-2.5-1.7 0-2.9.9-3.1 2.4l1.6.3c.1-.8.6-1.3 1.4-1.3.7 0 1.3.4 1.3 1.1 0 .6-.4.9-1 1.4-.9.6-1.2 1.1-1.2 2.1z\"/></svg></span><span class=\"ds-tile-hot\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M13.5 .7c.3 3.7-1.8 5.6-3.6 7.3C8 9.8 6 11.6 6 15a6 6 0 0 0 12 0c0-2.5-1.2-4.5-2.5-6.2-.3 1.2-1 2.2-2 2.9.4-3.6-.6-7.6 0-11z\"/></svg>HOT!</span><span class=\"ds-tile-title\">Daily Trivia</span><span class=\"ds-tile-desc\">Ten fresh questions a day. Beat the clock, keep your streak.</span></a>",
+      "css": ".ds-tile { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; width: 280px; padding: 24px; overflow: hidden; border-radius: 1rem; background: var(--surface-variant); color: var(--on-surface); border: 4px solid var(--surface-container-lowest); border-top: 1px solid rgba(255,255,255,0.05); box-shadow: var(--shadow-card); text-decoration: none; transition: transform 0.2s ease; cursor: pointer; } .ds-tile:hover { transform: translateY(-8px); } .ds-tile:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-tile-glow { position: absolute; top: -32px; right: -32px; width: 96px; height: 96px; border-radius: 9999px; background: var(--ds-primary); opacity: .3; filter: blur(40px); pointer-events: none; } .ds-tile-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 9999px; background: var(--surface); border: 2px solid var(--outline-variant); color: var(--ds-primary); } .ds-tile-hot { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: var(--ds-error); color: var(--on-error); font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; font-size: 0.75rem; letter-spacing: 0.1em; box-shadow: var(--shadow-button-sm); border-top: 1px solid rgba(255,255,255,0.05); animation: ds-pulse 2s cubic-bezier(.4,0,.6,1) infinite; } .ds-tile-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.125rem; } .ds-tile-desc { font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 0.875rem; line-height: 1.6; color: var(--on-surface-variant); } @keyframes ds-pulse { 50% { opacity: .5; } } @media (prefers-reduced-motion: reduce) { .ds-tile:hover { transform: none; } .ds-tile-hot { animation: none; } }"
+    },
+    {
+      "name": "Info Pill",
+      "kind": "chip",
+      "refersTo": "pill-info",
+      "description": "Marquee badge in Signal Cyan. The 'NEW RELEASE' tag on the hero.",
+      "html": "<span class=\"ds-pill-info\">New release</span>",
+      "css": ".ds-pill-info { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 9999px; background: var(--secondary-container); color: var(--on-secondary-container); font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; font-size: 0.75rem; letter-spacing: 0.1em; box-shadow: var(--shadow-button-sm); border-top: 1px solid rgba(255,255,255,0.05); }"
+    },
+    {
+      "name": "Score Chip",
+      "kind": "chip",
+      "refersTo": "pill-info",
+      "description": "The shared score display: raised neutral pill, gold star and multiplier, score in headline face.",
+      "html": "<div class=\"ds-score\"><span class=\"ds-score-mult\">x3</span><span class=\"ds-score-star\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"m12 17.3-6.2 3.7 1.6-7L2 9.2l7.2-.6L12 2l2.8 6.6 7.2.6-5.4 4.8 1.6 7z\"/></svg></span><span class=\"ds-score-value\">12,480</span></div>",
+      "css": ".ds-score { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 9999px; background: var(--surface-container-high); box-shadow: var(--shadow-button-sm); border-top: 1px solid rgba(255,255,255,0.05); } .ds-score-mult { font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; color: var(--ds-tertiary); } .ds-score-star { display: inline-flex; color: var(--ds-tertiary); } .ds-score-value { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.875rem; color: var(--on-surface); }"
+    },
+    {
+      "name": "Side Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav-pill-active",
+      "description": "Block nav item from the game rail. Current item is a mint slab with glow and a filled icon.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-pill ds-nav-pill--active\" href=\"#\" aria-current=\"page\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 21V9l8-6 8 6v12h-6v-7h-4v7z\"/></svg>Home</a><a class=\"ds-nav-pill\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 6h2v14h14v2H4zm4-4h14v16H8zm7 10.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-.8-1.2h1.6v-.4c0-.6.3-.9.9-1.3.9-.6 1.5-1.2 1.5-2.3 0-1.5-1.2-2.5-3-2.5-1.7 0-2.9.9-3.1 2.4l1.6.3c.1-.8.6-1.3 1.4-1.3.7 0 1.3.4 1.3 1.1 0 .6-.4.9-1 1.4-.9.6-1.2 1.1-1.2 2.1z\"/></svg>Daily Trivia</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 4px; width: 248px; } .ds-nav-pill { display: inline-flex; align-items: center; gap: 8px; width: 100%; padding: 12px 24px; border-radius: 1rem; color: var(--on-surface-variant); text-decoration: none; font-family: Lexend, sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.875rem; line-height: 1; letter-spacing: 0.1em; transition: all 0.15s ease-out; } .ds-nav-pill:hover { background: color-mix(in srgb, var(--surface-container-high) 60%, transparent); } .ds-nav-pill:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-nav-pill--active { background: var(--primary-container); color: var(--on-primary-container); box-shadow: var(--shadow-glow-primary); }"
+    },
+    {
+      "name": "Answer Option",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "The signature game control: a full-width slab with a lettered badge. Lifts and glows on hover, sinks on press.",
+      "html": "<button class=\"ds-answer ds-press\"><span class=\"ds-answer-badge\">B</span><span class=\"ds-answer-label\">The Andromeda Galaxy</span></button>",
+      "css": ".ds-answer { display: flex; align-items: center; gap: 16px; width: 360px; min-height: 88px; padding: 16px 24px; border-radius: 1rem; background: var(--surface-container-high); border: 2px solid var(--outline-variant); box-shadow: var(--shadow-button-sm); color: var(--on-surface); font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 1.125rem; font-weight: 500; line-height: 1.6; text-align: left; cursor: pointer; transition: all 0.15s ease-out; } .ds-answer:hover { transform: translateY(-4px); box-shadow: var(--shadow-button-sm), var(--shadow-glow-primary); } .ds-answer:focus-visible { outline: 2px solid var(--primary-container); outline-offset: 2px; } .ds-answer:active { transform: translateY(var(--press-offset-button-sm)); box-shadow: none; } .ds-answer-badge { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 9999px; background: var(--surface-container-highest); color: var(--on-surface-variant); font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.125rem; } .ds-answer-label { flex: 1; } @media (prefers-reduced-motion: reduce) { .ds-answer:hover, .ds-answer:active { transform: none; } }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed field on surface-container with a mint focus ring. Carries the legacy 6px corner.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"e.g. Stargazer\" />",
+      "css": ".ds-input { display: flex; width: 280px; height: 40px; padding: 8px 12px; border-radius: 6px; border: 1px solid var(--outline-variant); background: var(--surface-container); color: var(--on-surface); caret-color: var(--on-surface); font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 1rem; } .ds-input::placeholder { color: color-mix(in srgb, var(--on-surface-variant) 70%, transparent); } .ds-input:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-container-low), 0 0 0 4px var(--ds-primary); } .ds-input:disabled { opacity: .5; cursor: not-allowed; }"
+    },
+    {
+      "name": "Paper Stage: Playbill Sheet with a printed choice",
+      "kind": "card",
+      "refersTo": "card",
+      "world": "paper-stage",
+      "description": "A playbill on the apron: cream card with laid texture, double ink rule, two-tone hard card shadow, a ruled playbill-face title, a caption, and a numbered PlaybillLine that inverts on hover.",
+      "html": "<div class=\"ds-ps\"><div class=\"ds-ps-sheet\"><h2 class=\"ds-ps-title\">At Pebble Ford</h2><p class=\"ds-ps-body\">Bramble the tinker, soaked to the knees, offers a brass whistle to whoever helps.</p><button class=\"ds-ps-line\"><span class=\"ds-ps-num\">1</span><span>Heave the cart upright</span></button><button class=\"ds-ps-line\"><span class=\"ds-ps-num\">2</span><span>Walk on</span></button><p class=\"ds-ps-caption\">Day 5 · Morning · 212 km · Green Meadows</p></div></div>",
+      "css": ".ds-ps { --ps-lacquer:#22668a;--ps-lacquer-deep:#164a66;--ps-lacquer-ink:#0c2436;--ps-brass:#d9a441;--ps-brass-light:#f2d27a;--ps-brass-deep:#8a6420;--ps-house:#0a0b16;--ps-playbill:#f1e4c3;--ps-playbill-edge:#d9c89a;--ps-ink:#2b1a10;--ps-ink-soft:#5c4a3a;--ps-stamp-red:#b3261e;--ps-stamp-green:#2f7a4e;--ps-stamp-gold:#a8731a; display:inline-block; padding: 16px; background: var(--ps-house); } .ds-ps-sheet { position: relative; width: 360px; padding: 16px; border: 2px solid var(--ps-ink); border-radius: 3px; background-color: var(--ps-playbill); background-image: repeating-linear-gradient(0deg, rgba(43,26,16,0.035) 0 1px, transparent 1px 3px); color: var(--ps-ink); box-shadow: 0 3px 0 0 var(--ps-playbill-edge), 0 6px 0 0 var(--ps-lacquer-ink); } .ds-ps-sheet::before { content: ''; position: absolute; inset: 5px; border: 1px solid color-mix(in srgb, var(--ps-ink) 60%, transparent); border-radius: 2px; pointer-events: none; } .ds-ps-title { margin: 0 0 8px; padding: 6px 12px; border-top: 2px solid var(--ps-ink); border-bottom: 2px solid var(--ps-ink); text-align: center; font-size: 1.125rem; letter-spacing: 0.1em; line-height: 1.25; font-family: 'Abril Fatface', 'Didot', Georgia, serif; font-weight: 400; text-transform: uppercase; } .ds-ps-body { margin: 0 0 12px; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 1rem; line-height: 1.6; } .ds-ps-line { display: flex; align-items: flex-start; gap: 12px; width: 100%; margin-bottom: 8px; padding: 10px 12px; border: 2px solid var(--ps-ink); border-radius: 3px; background: transparent; color: var(--ps-ink); font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 1rem; line-height: 1.375; text-align: left; cursor: pointer; transition: background-color 0.1s, color 0.1s; } .ds-ps-line:hover { background: var(--ps-ink); color: var(--ps-playbill); } .ds-ps-line:focus-visible { outline: 2px solid var(--primary-container, #00ffc2); outline-offset: 2px; } .ds-ps-num { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; border: 2px solid currentColor; border-radius: 9999px; font-family: 'Abril Fatface', Georgia, serif; font-size: 0.75rem; line-height: 1; } .ds-ps-caption { margin: 12px 0 0; padding-top: 8px; border-top: 2px dotted color-mix(in srgb, var(--ps-ink) 50%, transparent); color: var(--ps-ink-soft); font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; }"
+    },
+    {
+      "name": "Paper Stage: Paper Buttons",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "world": "paper-stage",
+      "description": "The four PaperButton variants on a playbill: ink (default action), outline (secondary), brass (pay/buy), danger (discard). 3px corners, Lexend caps, a 2px press with no shadow. Never mint.",
+      "html": "<div class=\"ds-ps\"><div class=\"ds-ps-sheet\"><button class=\"ds-ps-btn ds-ps-btn--ink\">Take it</button> <button class=\"ds-ps-btn ds-ps-btn--outline\">Leave it</button> <button class=\"ds-ps-btn ds-ps-btn--brass\">Buy · 12 gold</button> <button class=\"ds-ps-btn ds-ps-btn--danger\">Discard</button></div></div>",
+      "css": ".ds-ps { --ps-lacquer:#22668a;--ps-lacquer-deep:#164a66;--ps-lacquer-ink:#0c2436;--ps-brass:#d9a441;--ps-brass-light:#f2d27a;--ps-brass-deep:#8a6420;--ps-house:#0a0b16;--ps-playbill:#f1e4c3;--ps-playbill-edge:#d9c89a;--ps-ink:#2b1a10;--ps-ink-soft:#5c4a3a;--ps-stamp-red:#b3261e;--ps-stamp-green:#2f7a4e;--ps-stamp-gold:#a8731a; display:inline-block; padding: 16px; background: var(--ps-house); } .ds-ps-sheet { padding: 16px; border: 2px solid var(--ps-ink); border-radius: 3px; background: var(--ps-playbill); color: var(--ps-ink); box-shadow: 0 3px 0 0 var(--ps-playbill-edge), 0 6px 0 0 var(--ps-lacquer-ink); } .ds-ps-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; padding: 0 16px; margin: 4px 2px; border: 2px solid var(--ps-ink); border-radius: 3px; cursor: pointer; font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; transition: transform 0.1s, background-color 0.1s, color 0.1s; } .ds-ps-btn:active { transform: translateY(2px); } .ds-ps-btn:focus-visible { outline: 2px solid var(--primary-container, #00ffc2); outline-offset: 2px; } .ds-ps-btn:disabled { opacity: .5; cursor: not-allowed; } .ds-ps-btn--ink { background: var(--ps-ink); color: var(--ps-playbill); } .ds-ps-btn--ink:hover { background: var(--ps-ink-soft); border-color: var(--ps-ink-soft); } .ds-ps-btn--outline { background: transparent; color: var(--ps-ink); } .ds-ps-btn--outline:hover { background: var(--ps-ink); color: var(--ps-playbill); } .ds-ps-btn--brass { background: var(--ps-brass); border-color: var(--ps-brass-deep); color: var(--ps-ink); } .ds-ps-btn--brass:hover { background: #f2d27a; } .ds-ps-btn--danger { background: transparent; border-color: var(--ps-stamp-red); color: var(--ps-stamp-red); } .ds-ps-btn--danger:hover { background: var(--ps-stamp-red); color: var(--ps-playbill); } @media (prefers-reduced-motion: reduce) { .ds-ps-btn:active { transform: none; } }"
+    },
+    {
+      "name": "Paper Stage: Stamps",
+      "kind": "chip",
+      "refersTo": "pill-info",
+      "world": "paper-stage",
+      "description": "The printer's one-colour inks on paper: bordered, tilted −3°, multiply-blended. Deltas, rarity, status. Never a filled chip.",
+      "html": "<div class=\"ds-ps\"><div class=\"ds-ps-sheet\"><span class=\"ds-ps-stamp ds-ps-stamp--green\">+2 Repute</span> <span class=\"ds-ps-stamp ds-ps-stamp--red\">−12 Gold</span> <span class=\"ds-ps-stamp ds-ps-stamp--gold\">Boss</span> <span class=\"ds-ps-stamp ds-ps-stamp--ink\">Choice</span></div></div>",
+      "css": ".ds-ps { --ps-lacquer:#22668a;--ps-lacquer-deep:#164a66;--ps-lacquer-ink:#0c2436;--ps-brass:#d9a441;--ps-brass-light:#f2d27a;--ps-brass-deep:#8a6420;--ps-house:#0a0b16;--ps-playbill:#f1e4c3;--ps-playbill-edge:#d9c89a;--ps-ink:#2b1a10;--ps-ink-soft:#5c4a3a;--ps-stamp-red:#b3261e;--ps-stamp-green:#2f7a4e;--ps-stamp-gold:#a8731a; display:inline-block; padding: 16px; background: var(--ps-house); } .ds-ps-sheet { padding: 16px 20px; border: 2px solid var(--ps-ink); border-radius: 3px; background: var(--ps-playbill); color: var(--ps-ink); box-shadow: 0 3px 0 0 var(--ps-playbill-edge), 0 6px 0 0 var(--ps-lacquer-ink); } .ds-ps-stamp { display: inline-flex; align-items: center; gap: 4px; margin: 4px 6px; padding: 2px 6px; border: 2px solid currentColor; border-radius: 2px; background: transparent; mix-blend-mode: multiply; transform: rotate(-3deg); font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; } .ds-ps-stamp--green { color: var(--ps-stamp-green); } .ds-ps-stamp--red { color: var(--ps-stamp-red); } .ds-ps-stamp--gold { color: var(--ps-stamp-gold); } .ds-ps-stamp--ink { color: var(--ps-ink); }"
+    },
+    {
+      "name": "Paper Stage: Brass Plate",
+      "kind": "custom",
+      "refersTo": "card",
+      "world": "paper-stage",
+      "description": "Numbers live on brass. Four engraved figures (playbill-face value over a Lexend caps label) divided by Brass Deep rules, with a thin bar for health and level.",
+      "html": "<div class=\"ds-ps\"><div class=\"ds-ps-plate\"><div class=\"ds-ps-fig\"><span class=\"ds-ps-val\">48</span><span class=\"ds-ps-lab\">Health</span><span class=\"ds-ps-bar\"><span class=\"ds-ps-bar-fill ds-ps-bar-fill--green\" style=\"width:80%\"></span></span></div><div class=\"ds-ps-fig\"><span class=\"ds-ps-val\">134</span><span class=\"ds-ps-lab\">Gold</span></div><div class=\"ds-ps-fig\"><span class=\"ds-ps-val\">12</span><span class=\"ds-ps-lab\">Repute</span></div><div class=\"ds-ps-fig\"><span class=\"ds-ps-val\">4</span><span class=\"ds-ps-lab\">Level</span><span class=\"ds-ps-bar\"><span class=\"ds-ps-bar-fill\" style=\"width:35%\"></span></span></div></div></div>",
+      "css": ".ds-ps { --ps-lacquer:#22668a;--ps-lacquer-deep:#164a66;--ps-lacquer-ink:#0c2436;--ps-brass:#d9a441;--ps-brass-light:#f2d27a;--ps-brass-deep:#8a6420;--ps-house:#0a0b16;--ps-playbill:#f1e4c3;--ps-playbill-edge:#d9c89a;--ps-ink:#2b1a10;--ps-ink-soft:#5c4a3a;--ps-stamp-red:#b3261e;--ps-stamp-green:#2f7a4e;--ps-stamp-gold:#a8731a; display:inline-block; padding: 16px; background: var(--ps-house); } .ds-ps-plate { display: grid; grid-template-columns: repeat(4, 1fr); width: 400px; border: 2px solid var(--ps-brass-deep); border-radius: 4px; background: var(--ps-brass); color: var(--ps-ink); box-shadow: inset 0 2px 0 0 var(--ps-brass-light), inset 0 -2px 0 0 var(--ps-brass-deep); } .ds-ps-fig { display: flex; flex-direction: column; align-items: center; padding: 6px 8px; text-align: center; border-right: 2px solid color-mix(in srgb, var(--ps-brass-deep) 60%, transparent); } .ds-ps-fig:last-child { border-right: none; } .ds-ps-val { font-family: 'Abril Fatface', Georgia, serif; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; } .ds-ps-lab { margin-top: 4px; color: color-mix(in srgb, var(--ps-ink) 80%, transparent); font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; } .ds-ps-bar { display: block; width: 100%; max-width: 72px; height: 6px; margin-top: 6px; border-radius: 9999px; overflow: hidden; background: color-mix(in srgb, var(--ps-brass-deep) 60%, transparent); } .ds-ps-bar-fill { display: block; height: 100%; border-radius: 9999px; background: var(--ps-ink); } .ds-ps-bar-fill--green { background: var(--ps-stamp-green); }"
+    },
+    {
+      "name": "Paper Stage: Ticket Stubs",
+      "kind": "nav",
+      "refersTo": "nav-pill-active",
+      "world": "paper-stage",
+      "description": "Drawer tabs hanging in the wing: brass type on lacquer ink with a thick left edge; the open drawer's stub becomes flat paper. A Stamp Red badge rides the corner.",
+      "html": "<div class=\"ds-ps\"><nav class=\"ds-ps-stubs\"><button class=\"ds-ps-stub\">Pack</button><button class=\"ds-ps-stub ds-ps-stub--active\" aria-pressed=\"true\">Gear</button><button class=\"ds-ps-stub\">Quests<span class=\"ds-ps-badge\">2</span></button><button class=\"ds-ps-stub\" disabled>Town</button></nav></div>",
+      "css": ".ds-ps { --ps-lacquer:#22668a;--ps-lacquer-deep:#164a66;--ps-lacquer-ink:#0c2436;--ps-brass:#d9a441;--ps-brass-light:#f2d27a;--ps-brass-deep:#8a6420;--ps-house:#0a0b16;--ps-playbill:#f1e4c3;--ps-playbill-edge:#d9c89a;--ps-ink:#2b1a10;--ps-ink-soft:#5c4a3a;--ps-stamp-red:#b3261e;--ps-stamp-green:#2f7a4e;--ps-stamp-gold:#a8731a; display:inline-block; padding: 16px; background: var(--ps-house); } .ds-ps-stubs { display: flex; flex-direction: column; gap: 8px; width: 180px; } .ds-ps-stub { position: relative; display: flex; align-items: center; justify-content: center; height: 48px; width: 100%; padding: 0 12px; border: 2px solid var(--ps-brass-deep); border-left-width: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ps-lacquer-ink) 60%, transparent); color: var(--ps-brass-light); font-size: 0.875rem; letter-spacing: 0.1em; line-height: 1; cursor: pointer; transition: transform 0.1s, background-color 0.1s; font-family: 'Abril Fatface', 'Didot', Georgia, serif; font-weight: 400; text-transform: uppercase; } .ds-ps-stub:hover:not(:disabled):not(.ds-ps-stub--active) { background: var(--ps-lacquer-deep); transform: translateY(-1px); } .ds-ps-stub:focus-visible { outline: 2px solid var(--primary-container, #00ffc2); outline-offset: 2px; } .ds-ps-stub:disabled { opacity: .4; cursor: not-allowed; } .ds-ps-stub--active { border-color: var(--ps-ink); background-color: var(--ps-playbill); background-image: repeating-linear-gradient(0deg, rgba(43,26,16,0.035) 0 1px, transparent 1px 3px); color: var(--ps-ink); } .ds-ps-badge { position: absolute; top: -6px; right: -6px; display: flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 4px; border: 2px solid var(--ps-playbill); border-radius: 9999px; background: var(--ps-stamp-red); color: var(--ps-playbill); font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; } @media (prefers-reduced-motion: reduce) { .ds-ps-stub:hover { transform: none; } }"
+    },
+    {
+      "name": "Paper Stage: WALK bar (the footlights)",
+      "kind": "button",
+      "refersTo": "button-primary-hero",
+      "world": "paper-stage",
+      "description": "The one Comet Mint element in the theatre: a full mint pill with the cave's 6px floor shadow and press, the word in the playbill face over a Lexend caps instruction. Pulses its glow while auto-walking.",
+      "html": "<div class=\"ds-ps\" style=\"background:#0c2436\"><button class=\"ds-ps-walk\"><span class=\"ds-ps-walk-word\">Walk</span><span class=\"ds-ps-walk-sub\">Tap to step · hold to keep walking</span></button></div>",
+      "css": ".ds-ps { --ps-lacquer:#22668a;--ps-lacquer-deep:#164a66;--ps-lacquer-ink:#0c2436;--ps-brass:#d9a441;--ps-brass-light:#f2d27a;--ps-brass-deep:#8a6420;--ps-house:#0a0b16;--ps-playbill:#f1e4c3;--ps-playbill-edge:#d9c89a;--ps-ink:#2b1a10;--ps-ink-soft:#5c4a3a;--ps-stamp-red:#b3261e;--ps-stamp-green:#2f7a4e;--ps-stamp-gold:#a8731a; display:inline-block; padding: 16px; background: var(--ps-house); } .ds-ps-walk { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 420px; height: 76px; border: 4px solid var(--surface-container-lowest, #080916); border-radius: 9999px; background: var(--primary-container, #00ffc2); color: var(--on-primary-container, #002018); cursor: pointer; user-select: none; box-shadow: 0 6px 0 0 var(--surface-container-lowest, #080916); transition: transform 0.1s ease-out, box-shadow 0.1s ease-out; } .ds-ps-walk:hover { box-shadow: 0 6px 0 0 var(--surface-container-lowest, #080916), 0 0 20px rgba(0,255,194,0.4); } .ds-ps-walk:active { transform: translateY(6px); box-shadow: none; } .ds-ps-walk:focus-visible { outline: 2px solid var(--primary-container, #00ffc2); outline-offset: 4px; } .ds-ps-walk-word { font-size: 1.875rem; letter-spacing: 0.1em; line-height: 1; font-family: 'Abril Fatface', 'Didot', Georgia, serif; font-weight: 400; text-transform: uppercase; } .ds-ps-walk-sub { margin-top: 6px; opacity: .8; font-family: Lexend, sans-serif; font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1; } @media (prefers-reduced-motion: reduce) { .ds-ps-walk:active { transform: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Arcade Cabinet in the Dark",
+    "overview": "CometCave's shell is a dim arcade. The room is near-black ink; the light comes from the machines. Every control is a piece of hardware you could find on a cabinet: a thick pill button that sinks when you press it, a backlit panel with a hard edge, a marquee pill that pulses once to say something is new. Surfaces are slabs with real thickness, shown by a solid, unblurred drop shadow in the deepest surface color. Nothing floats; everything sits on the floor and can be pushed down into it. Three neon colors do all the talking: Comet Mint for the thing you should press, Signal Cyan for information, Ember Gold for reward. They glow only when a hand is near.\n\nThe cave is deliberately quiet so the worlds inside it can be loud. The shell has low motion, no ambient sound, restrained color on a dark field, and a single accent per screen region. Each game is free to be its own visual dimension (Comet Cards' scoped mint-and-pink palette, Clusters' tier colors, Starmatch's sigil set), but it keeps the shared pact: the same body font, the same primary-action color for the main action, and the shared shell components for exit, share, pause, score and sign-up.\n\nConfirmed anti-references: generic SaaS dark mode (flat cards, 1px borders, soft blurry shadows, gradient buttons); casino and slot-machine neon (everything glowing at once); flat corporate Material (tonal surfaces with no physicality, even though the token names are M3-shaped); and kids-app bubblegum (primary colors, cartoon gradients). All-ages must never read as toddler.",
+    "keyCharacteristics": [
+      "Near-black ink field; depth comes from a nine-step surface ladder, not from blur.",
+      "Solid hard-offset shadows (4, 6, 8, 12px) that collapse on press. Shadow means pressable.",
+      "Three neon accents with strict jobs: mint acts, cyan informs, gold rewards. Coral is for error and \"hot\" only.",
+      "Pill geometry everywhere interactive; 1rem slabs for cards; 3rem sweeps for the shell's big housings.",
+      "Label type is uppercase, tracked, bold Lexend; headlines are heavy Plus Jakarta Sans; body is Be Vietnam Pro.",
+      "Glow is a state (hover, focus, active segment), never a resting decoration.",
+      "Reduced motion is honored globally: every animation and transition collapses to near-zero duration."
+    ],
+    "rules": [
+      {
+        "name": "The One Press Color Rule",
+        "body": "Comet Mint is the primary-action color on every surface in the cave and inside every game. If two things on a screen are mint, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Floor Shadow Rule",
+        "body": "Shadows are never black or gray with alpha. They are solid Cave Floor (#080916) with zero blur, so a slab reads as a slab sitting on the same floor as everything else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hex Lives in One File Rule",
+        "body": "Hex values exist only in the :root block of src/app/globals.css. Components consume tokens through Tailwind classes (bg-primary-container, text-on-surface) or var(--…). ESLint enforces this.",
+        "section": "colors"
+      },
+      {
+        "name": "The Stamped Control Rule",
+        "body": "If it can be pressed or it tags something, it is set in uppercase Lexend with tracked letters. Buttons, nav pills, badges and chips never use the body face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three Faces Rule",
+        "body": "Headline, body and label are three different fonts with three different jobs. Do not set a headline in Lexend or a label in Plus Jakarta Sans. The generic Typography component in src/components/ui/typography.tsx predates this system and is legacy.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Shell Rule",
+        "body": "The shell's motion budget is a 200ms cross-fade on route change and the 100ms press. Bounce, parallax, ambient animation and sound stay inside games.",
+        "section": "layout"
+      },
+      {
+        "name": "The Pressable Shadow Rule",
+        "body": "A hard-offset shadow means the element can be pressed, and pressing it removes the shadow and sinks the element by the shadow's length. Static content does not cast one. The incumbent exceptions are the shell's fixed housings: the top nav bar, the side nav, the home hero panel and dialogs. Treat those as the cabinet's body, not as permission to shadow new static panels.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glow Is State Rule",
+        "body": "Neon glow appears on hover, focus-visible, and the current item. Nothing glows at rest except the active nav pill and the active progress segment.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Press Travels Rule",
+        "body": "Press-down is transition: transform 0.1s ease, box-shadow 0.1s ease. Under prefers-reduced-motion the translate is suppressed and only the shadow collapses.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Pill or Slab Rule",
+        "body": "Interactive controls are pills. Containers are 1rem slabs. There is no third shape in the shell, and nothing is a sharp rectangle.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do give every pressable element a solid Cave Floor shadow and a matching press offset. Use the chunky-* recipes or the shadow-* plus active:translate-y-[var(--press-offset-*)] pair.",
+      "Do use Comet Mint for exactly one primary action per screen region, and reach for cyan (secondary, utility) for everything else that is clickable.",
+      "Do set every button, nav item, pill and badge in uppercase Lexend with tracked letters.",
+      "Do build on ChunkyButton, ChunkyCard, Pill, NavPill, AnswerOption and ProgressSegments from src/components/ui/. New primitives go there and consume tokens; they do not define new ones.",
+      "Do honor reduced motion on anything you add. The global rule collapses animations and transitions, but translate on hover and press must also be suppressed with motion-reduce:.",
+      "Do mark current navigation with aria-current, give icon-only controls a name, and keep focus-visible outlines in Comet Mint.",
+      "Do keep the shell quiet: the pulse on the HOT pill and the 100ms press are the whole motion budget outside games."
+    ],
+    "donts": [
+      "Don't use blurred, black-alpha or gray drop shadows anywhere in the cave. Blur is reserved for glows and the ambient orbs.",
+      "Don't write a hex value outside the :root block of globals.css, and don't use the legacy space-*, cream-white, grey-500 classes.",
+      "Don't use the shadcn Button for a primary action, or its rounded-md corner on anything new. Pill or 1rem slab.",
+      "Don't let more than one accent glow at rest. Casino neon is an anti-reference; glow is state.",
+      "Don't add a hard shadow to static content. The shell's fixed housings are the only exceptions, and they are not a precedent.",
+      "Don't drift toward flat SaaS dark mode (1px borders, soft shadows, gradient CTAs) or toward bubblegum (saturated primaries, cartoon gradients). The cave is dim, thick and lit by three colors.",
+      "Don't set headlines in Lexend or labels in Plus Jakarta Sans, and don't reach for the legacy Typography component."
+    ]
+  }
+}
