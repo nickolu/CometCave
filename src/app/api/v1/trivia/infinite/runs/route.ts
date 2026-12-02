@@ -77,7 +77,7 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   // Starting a run leads to generated questions and model-judged answers, so
-  // it takes a real account. Anonymous players keep the daily game.
+  // it takes a real account (CLAUDE.md principle 1, the generated-content exception).
   const auth = await requireSignedIn(request);
   if ('error' in auth) return auth.error;
 

@@ -121,64 +121,13 @@ vi.mock('@/lib/firebase/server', () => ({
   getFirestoreDb: () => new FakeFirestore(store),
 }))
 
-import { resetDailyStats, resetInfiniteStats } from '@/lib/trivia/resetStats'
+import { resetInfiniteStats } from '@/lib/trivia/resetStats'
 
 const UID = 'user-1'
 const OTHER_UID = 'user-2'
 
 beforeEach(() => {
   store.docs.clear()
-})
-
-describe('resetDailyStats', () => {
-  it('deletes profile, games, daily, and weekly entries for the user', async () => {
-    store.set(`users/${UID}/triviaProfile/current`, { gamesPlayed: 7 })
-    store.set(`users/${UID}/triviaGames/2026-04-30`, { score: 100 })
-    store.set(`users/${UID}/triviaGames/2026-05-01`, { score: 200 })
-    store.set(`users/${UID}/triviaDaily/2026-04-30`, { score: 100 })
-    store.set(`users/${UID}/triviaDaily/2026-05-01`, { score: 200 })
-    store.set(`users/${UID}/triviaWeekly/2026-W18`, { weekKey: '2026-W18', totalScore: 300 })
-
-    const res = await resetDailyStats(UID)
-
-    expect(res.deletedDocs).toBe(6)
-    expect(store.has(`users/${UID}/triviaProfile/current`)).toBe(false)
-    expect(store.listCollection(`users/${UID}/triviaGames`)).toHaveLength(0)
-    expect(store.listCollection(`users/${UID}/triviaDaily`)).toHaveLength(0)
-    expect(store.listCollection(`users/${UID}/triviaWeekly`)).toHaveLength(0)
-  })
-
-  it('revokes only crowns where winnerUid matches the user', async () => {
-    store.set(`users/${UID}/triviaWeekly/2026-W18`, { weekKey: '2026-W18', totalScore: 300 })
-    store.set(`users/${UID}/triviaWeekly/2026-W19`, { weekKey: '2026-W19', totalScore: 200 })
-    store.set(`weeklyCrowns/2026-W18`, { weekKey: '2026-W18', winnerUid: UID, winnerScore: 300 })
-    store.set(`weeklyCrowns/2026-W19`, { weekKey: '2026-W19', winnerUid: OTHER_UID, winnerScore: 250 })
-
-    const res = await resetDailyStats(UID)
-
-    expect(res.crownsRevoked).toBe(1)
-    expect(store.has(`weeklyCrowns/2026-W18`)).toBe(false)
-    expect(store.has(`weeklyCrowns/2026-W19`)).toBe(true)
-  })
-
-  it('does not touch another user\'s data', async () => {
-    store.set(`users/${UID}/triviaGames/2026-05-01`, { score: 100 })
-    store.set(`users/${OTHER_UID}/triviaGames/2026-05-01`, { score: 999 })
-    store.set(`users/${OTHER_UID}/triviaProfile/current`, { gamesPlayed: 99 })
-
-    await resetDailyStats(UID)
-
-    expect(store.listCollection(`users/${OTHER_UID}/triviaGames`)).toHaveLength(1)
-    expect(store.has(`users/${OTHER_UID}/triviaProfile/current`)).toBe(true)
-  })
-
-  it('is idempotent — second call deletes nothing and reports zeros', async () => {
-    store.set(`users/${UID}/triviaProfile/current`, { gamesPlayed: 1 })
-    await resetDailyStats(UID)
-    const second = await resetDailyStats(UID)
-    expect(second.deletedDocs).toBe(0)
-    expect(second.crownsRevoked).toBe(0)
-  })
 })
 
 describe('resetInfiniteStats', () => {

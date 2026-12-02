@@ -1,19 +1,9 @@
 'use client'
 
-import {
-  type DocumentData,
-  collection,
-  doc,
-  limit,
-  onSnapshot,
-  orderBy,
-  query,
-} from 'firebase/firestore'
+import { doc, onSnapshot } from 'firebase/firestore'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import type { TriviaGameResult } from '@/app/trivia/models/trivia'
 import { useAuth } from '@/hooks/useAuth'
-import { hasPlayedToday } from '@/lib/dates'
 import { getFirebaseFirestore } from '@/lib/firebase/client'
 import {
   NICKNAME_MAX_LENGTH,
@@ -21,62 +11,8 @@ import {
   sanitizeNickname,
 } from '@/lib/users/nickname'
 
-export interface TriviaStats {
-  gamesPlayed: number
-  totalScore: number
-  totalCorrect: number
-  totalQuestions: number
-  currentStreak: number
-  bestStreak: number
-  lastPlayedDate: string | null
-}
-
-const EMPTY_STATS: TriviaStats = {
-  gamesPlayed: 0,
-  totalScore: 0,
-  totalCorrect: 0,
-  totalQuestions: 0,
-  currentStreak: 0,
-  bestStreak: 0,
-  lastPlayedDate: null,
-}
-
 // Re-exported for existing trivia call sites; defined in @/lib/users/nickname.
 export { NICKNAME_MAX_LENGTH, NicknameInUseError, sanitizeNickname }
-
-function normalizeStats(data: DocumentData | undefined): TriviaStats {
-  if (!data) return EMPTY_STATS
-  return {
-    gamesPlayed: typeof data.gamesPlayed === 'number' ? data.gamesPlayed : 0,
-    totalScore: typeof data.totalScore === 'number' ? data.totalScore : 0,
-    totalCorrect: typeof data.totalCorrect === 'number' ? data.totalCorrect : 0,
-    totalQuestions: typeof data.totalQuestions === 'number' ? data.totalQuestions : 0,
-    currentStreak: typeof data.currentStreak === 'number' ? data.currentStreak : 0,
-    bestStreak: typeof data.bestStreak === 'number' ? data.bestStreak : 0,
-    lastPlayedDate:
-      typeof data.lastPlayedDate === 'string' ? data.lastPlayedDate : null,
-  }
-}
-
-function normalizeGame(data: DocumentData): TriviaGameResult {
-  const result: TriviaGameResult = {
-    date: typeof data.date === 'string' ? data.date : '',
-    score: typeof data.score === 'number' ? data.score : 0,
-    correct: typeof data.correct === 'number' ? data.correct : 0,
-    total: typeof data.total === 'number' ? data.total : 0,
-    answers: Array.isArray(data.answers) ? data.answers : [],
-  }
-  if (data.category && typeof data.category === 'object' && typeof data.category.name === 'string') {
-    result.category = data.category
-  }
-  if (data.playedAt?.toDate) {
-    result.playedAt = data.playedAt.toDate().toISOString()
-  }
-  if (typeof data.isRetroactive === 'boolean') {
-    result.isRetroactive = data.isRetroactive
-  }
-  return result
-}
 
 export interface UseTriviaUserResult {
   loading: boolean
@@ -84,17 +20,17 @@ export interface UseTriviaUserResult {
   displayName: string
   nickname: string
   needsNickname: boolean
-  stats: TriviaStats
-  history: TriviaGameResult[]
-  canPlayToday: () => boolean
   setNickname: (raw: string) => Promise<void>
 }
 
+/**
+ * The player's identity as trivia sees it: their nickname (the name on the
+ * leaderboard) and whether they still need to pick one. Run history and
+ * aggregate stats live server-side and are fetched by the stats surfaces.
+ */
 export function useTriviaUser(): UseTriviaUserResult {
   const { user, loading: authLoading } = useAuth()
   const [nickname, setNicknameState] = useState('')
-  const [stats, setStats] = useState<TriviaStats>(EMPTY_STATS)
-  const [history, setHistory] = useState<TriviaGameResult[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -102,25 +38,13 @@ export function useTriviaUser(): UseTriviaUserResult {
     if (!user) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setNicknameState('')
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setStats(EMPTY_STATS)
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setHistory([])
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setLoading(false)
       return
     }
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLoading(true)
     const db = getFirebaseFirestore()
     const userRef = doc(db, 'users', user.uid)
-    const profileRef = doc(db, 'users', user.uid, 'triviaProfile', 'current')
-    const gamesQuery = query(
-      collection(db, 'users', user.uid, 'triviaGames'),
-      orderBy('date', 'desc'),
-      limit(30)
-    )
 
     const unsubUser = onSnapshot(
       userRef,
@@ -134,21 +58,9 @@ export function useTriviaUser(): UseTriviaUserResult {
         setLoading(false)
       }
     )
-    const unsubProfile = onSnapshot(
-      profileRef,
-      (snap) => setStats(normalizeStats(snap.data())),
-      (err) => console.error('triviaProfile subscription error:', err)
-    )
-    const unsubGames = onSnapshot(
-      gamesQuery,
-      (snap) => setHistory(snap.docs.map((d) => normalizeGame(d.data()))),
-      (err) => console.error('triviaGames subscription error:', err)
-    )
 
     return () => {
       unsubUser()
-      unsubProfile()
-      unsubGames()
     }
   }, [authLoading, user])
 
@@ -172,11 +84,6 @@ export function useTriviaUser(): UseTriviaUserResult {
     [user]
   )
 
-  const canPlayToday = useCallback((): boolean => {
-    if (!user) return true
-    return !hasPlayedToday(stats.lastPlayedDate)
-  }, [user, stats.lastPlayedDate])
-
   const fallbackName = user?.displayName ?? user?.email ?? ''
   const displayName = nickname || fallbackName
   const needsNickname = !!user && !loading && !nickname
@@ -188,21 +95,8 @@ export function useTriviaUser(): UseTriviaUserResult {
       displayName,
       nickname,
       needsNickname,
-      stats,
-      history,
-      canPlayToday,
       setNickname,
     }),
-    [
-      loading,
-      user,
-      displayName,
-      nickname,
-      needsNickname,
-      stats,
-      history,
-      canPlayToday,
-      setNickname,
-    ]
+    [loading, user, displayName, nickname, needsNickname, setNickname]
   )
 }

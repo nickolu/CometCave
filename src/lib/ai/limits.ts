@@ -3,8 +3,8 @@
  *
  * Every route that calls a model goes through `requireAiAccess` with one of
  * these feature keys. Each call costs the feature's weight in credits, and a
- * player has `DAILY_CREDITS` to spend between midnights (Pacific, the same
- * clock Daily Trivia keeps). The cave's owner is never metered.
+ * player has `DAILY_CREDITS` to spend between midnights (Pacific). The cave's
+ * owner is never metered.
  *
  * Weights are rough relative cost, not pricing: a cheap one-shot text call is
  * 1, a bigger model with a long context is a few, an image is around ten, and a
@@ -17,7 +17,6 @@ export const DAILY_CREDITS = 120
 
 export const AI_FEATURES = {
   // Trivia
-  'trivia-judge': 1, // daily game, free-text answer judged by a small model
   'trivia-infinite-judge': 1,
   'trivia-infinite-generate': 2,
 

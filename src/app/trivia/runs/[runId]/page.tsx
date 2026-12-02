@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const result = await getRunByIdPublic(runId)
   if (!result) return { title: 'Run Not Found — CometCave' }
   const { run } = result
-  const title = `🔥 ${run.longestStreak} Streak — CometCave Infinite Trivia`
+  const title = `🔥 ${run.longestStreak} Streak — CometCave Trivia`
   const description = `Score: ${run.score.toLocaleString()} · ${run.answers.length} questions answered`
   return {
     title,

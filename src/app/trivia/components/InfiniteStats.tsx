@@ -165,10 +165,10 @@ export function InfiniteStats() {
   if (!user) {
     return (
       <div className="flex flex-col items-center gap-6 max-w-lg mx-auto py-8">
-        <h2 className="text-3xl font-bold text-ds-tertiary">Infinite Stats</h2>
+        <h2 className="text-3xl font-bold text-ds-tertiary">My Stats</h2>
         <SignInCard
           title="Sign in to track your stats"
-          description="Sign in to track your infinite trivia journey — accuracy, streaks, and category mastery."
+          description="Sign in to track your accuracy, streaks, and category medals across every run."
         />
         <ChunkyButton variant="secondary" onClick={onBack} className="w-full">
           Back
@@ -180,7 +180,7 @@ export function InfiniteStats() {
   if (!stats || stats.runsPlayed === 0) {
     return (
       <div className="flex flex-col items-center gap-6 max-w-lg mx-auto py-8">
-        <h2 className="text-3xl font-bold text-ds-tertiary">Infinite Stats</h2>
+        <h2 className="text-3xl font-bold text-ds-tertiary">My Stats</h2>
         <ChunkyCard
           variant="surface-variant"
           className="w-full bg-surface-container/80 border-outline-variant"
@@ -188,7 +188,7 @@ export function InfiniteStats() {
           <ChunkyCardContent className="pt-6 text-center">
             <p className="text-on-surface/70 text-lg mb-2">No runs yet</p>
             <p className="text-on-surface/50 text-sm">
-              Complete your first infinite run to start building your stats.
+              Finish your first run to start building your stats.
             </p>
           </ChunkyCardContent>
         </ChunkyCard>
@@ -197,7 +197,7 @@ export function InfiniteStats() {
           onClick={() => (window.location.href = '/trivia/infinite')}
           className="w-full"
         >
-          Start Infinite Trivia
+          Start a Run
         </ChunkyButton>
         <ChunkyButton variant="secondary" onClick={onBack} className="w-full">
           Back
@@ -246,8 +246,8 @@ export function InfiniteStats() {
   return (
     <div className="flex flex-col gap-5 max-w-lg mx-auto py-6">
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-ds-tertiary mb-1">Infinite Stats</h2>
-        <p className="text-on-surface/50 text-sm">Your infinite trivia stats</p>
+        <h2 className="text-3xl font-bold text-ds-tertiary mb-1">My Stats</h2>
+        <p className="text-on-surface/50 text-sm">Every scored run, added up</p>
       </div>
 
       {/* Hero stats */}

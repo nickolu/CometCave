@@ -2,25 +2,16 @@
 
 import { useEffect, useState } from 'react'
 
-import { clearTodayResult } from '@/app/trivia/lib/todayLocalStorage'
 import { ChunkyButton } from '@/components/ui/chunky-button'
 import { useAuth } from '@/hooks/useAuth'
-import { getTodayPST } from '@/lib/dates'
-
-export interface ResetScopes {
-  daily: boolean
-  infinite: boolean
-}
 
 interface Props {
   onClose: () => void
-  onResetComplete?: (scopes: ResetScopes) => void
+  onResetComplete?: () => void
 }
 
 export function ResetStatsDialog({ onClose, onResetComplete }: Props) {
   const { user } = useAuth()
-  const [daily, setDaily] = useState(false)
-  const [infinite, setInfinite] = useState(false)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -32,7 +23,7 @@ export function ResetStatsDialog({ onClose, onResetComplete }: Props) {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [onClose, pending])
 
-  const canSubmit = (daily || infinite) && !pending && !!user
+  const canSubmit = !pending && !!user
 
   const handleSubmit = async () => {
     if (!canSubmit || !user) return
@@ -43,7 +34,7 @@ export function ResetStatsDialog({ onClose, onResetComplete }: Props) {
       const res = await fetch('/api/v1/trivia/reset', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ daily, infinite }),
+        body: JSON.stringify({}),
       })
       if (!res.ok) {
         let detail = `${res.status}`
@@ -58,8 +49,7 @@ export function ResetStatsDialog({ onClose, onResetComplete }: Props) {
         setPending(false)
         return
       }
-      if (daily) clearTodayResult(getTodayPST())
-      onResetComplete?.({ daily, infinite })
+      onResetComplete?.()
       onClose()
     } catch (err) {
       setError(
@@ -86,43 +76,10 @@ export function ResetStatsDialog({ onClose, onResetComplete }: Props) {
         <h2 id="reset-stats-title" className="text-lg font-bold text-ds-tertiary mb-3">
           Reset your stats?
         </h2>
-        <p className="text-on-surface/80 text-sm mb-4">
-          Select what to reset. Your streaks, runs, and leaderboard rank will be cleared.
-          Future games will count toward new totals.
+        <p className="text-on-surface/80 text-sm mb-5">
+          Your best runs, accuracy, category medals, and leaderboard rank will be cleared.
+          Future runs will count toward new totals. This can&apos;t be undone.
         </p>
-
-        <div className="flex flex-col gap-3 mb-5">
-          <label className="flex items-start gap-3 cursor-pointer rounded-md p-2 -m-2 hover:bg-surface-variant/20 transition-colors">
-            <input
-              type="checkbox"
-              checked={daily}
-              onChange={(e) => setDaily(e.target.checked)}
-              disabled={pending}
-              className="mt-1 accent-ds-tertiary"
-            />
-            <span>
-              <span className="block text-on-surface text-sm font-semibold">Daily trivia</span>
-              <span className="block text-on-surface/60 text-xs">
-                Streaks, history, and leaderboard entries.
-              </span>
-            </span>
-          </label>
-          <label className="flex items-start gap-3 cursor-pointer rounded-md p-2 -m-2 hover:bg-surface-variant/20 transition-colors">
-            <input
-              type="checkbox"
-              checked={infinite}
-              onChange={(e) => setInfinite(e.target.checked)}
-              disabled={pending}
-              className="mt-1 accent-ds-tertiary"
-            />
-            <span>
-              <span className="block text-on-surface text-sm font-semibold">Infinite trivia</span>
-              <span className="block text-on-surface/60 text-xs">
-                Best runs, accuracy, and category medals.
-              </span>
-            </span>
-          </label>
-        </div>
 
         {error && <p className="text-ds-error text-xs mb-3">{error}</p>}
 
@@ -131,7 +88,7 @@ export function ResetStatsDialog({ onClose, onResetComplete }: Props) {
             Cancel
           </ChunkyButton>
           <ChunkyButton variant="exit" size="sm" onClick={handleSubmit} disabled={!canSubmit}>
-            {pending ? 'Dissolving…' : 'Reset'}
+            {pending ? 'Resetting…' : 'Reset'}
           </ChunkyButton>
         </div>
       </div>

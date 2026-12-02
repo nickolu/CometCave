@@ -75,7 +75,7 @@ export function InfiniteRunSummary({ state, onPlayAgain, onBack, onViewStats, on
 
   const handleShare = async () => {
     const lines = [
-      '🧠 CometCave Infinite Trivia',
+      '🧠 CometCave Trivia',
       `✓ Correct: ${questionsCorrect} / ${state.questionsAnswered}`,
       `💎 Score: ${state.score.toLocaleString()}`,
       `🔥 Longest Streak: ${state.longestStreak}`,

@@ -1,22 +1,27 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-import { Suspense } from 'react'
+import Link from 'next/link'
 
-import { UnifiedStats } from '@/app/trivia/components/UnifiedStats'
-
-function TriviaStatsPageInner() {
-  const searchParams = useSearchParams()
-  const tab = searchParams.get('tab')
-  const defaultTab = tab === 'infinite' ? 'infinite' : 'daily'
-
-  return <UnifiedStats defaultTab={defaultTab} />
-}
+import { InfiniteStats } from '@/app/trivia/components/InfiniteStats'
+import { TriviaFooter } from '@/app/trivia/components/TriviaFooter'
 
 export default function TriviaStatsPage() {
   return (
-    <Suspense fallback={null}>
-      <TriviaStatsPageInner />
-    </Suspense>
+    <div className="flex flex-col gap-4 max-w-lg mx-auto pt-6">
+      <div className="px-4">
+        <Link
+          href="/trivia"
+          className="text-ds-tertiary hover:text-ds-tertiary/80 transition-colors text-sm underline-offset-4 hover:underline"
+        >
+          ← Back
+        </Link>
+      </div>
+
+      <InfiniteStats />
+
+      <div className="px-4 pb-6">
+        <TriviaFooter current="stats" />
+      </div>
+    </div>
   )
 }

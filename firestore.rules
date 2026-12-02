@@ -6,20 +6,13 @@ service cloud.firestore {
     match /users/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;
 
-      // Per-user trivia data — readable by the owning user
-      match /triviaProfile/{docId} {
-        allow read: if request.auth != null && request.auth.uid == uid;
-      }
-      match /triviaGames/{docId} {
-        allow read: if request.auth != null && request.auth.uid == uid;
-      }
+      // Retired daily-trivia data (Nov 2026). Kept on disk, never served.
+      match /triviaProfile/{docId} { allow read, write: if false; }
+      match /triviaGames/{docId}   { allow read, write: if false; }
+      match /triviaDaily/{docId}   { allow read, write: if false; }
+      match /triviaWeekly/{docId}  { allow read, write: if false; }
 
-      // Server-only — admin SDK reads via collection-group queries.
-      // Client must not query these directly.
-      match /triviaDaily/{docId}  { allow read, write: if false; }
-      match /triviaWeekly/{docId} { allow read, write: if false; }
-
-      // Infinite Trivia — server-only subcollections
+      // Trivia — server-only subcollections
       match /seenQuestions/{qid}     { allow read, write: if false; }
       match /triviaInfinite/{runId}  { allow read, write: if false; }
       match /triviaStats/{docId}     { allow read, write: if false; }

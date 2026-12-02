@@ -28,8 +28,8 @@ function InfiniteTriviaPageInner() {
   return (
     <InfiniteGame
       onBack={() => router.push('/trivia')}
-      onViewStats={() => router.push('/trivia/stats?tab=infinite')}
-      onViewLeaderboard={() => router.push('/trivia/leaderboard?tab=infinite')}
+      onViewStats={() => router.push('/trivia/stats')}
+      onViewLeaderboard={() => router.push('/trivia/leaderboard')}
       mode={mode}
       initialCustomCategory={initialCustomCategory}
       sampleExistingOnly={sampleExistingOnly}
@@ -41,7 +41,7 @@ function InfiniteTriviaPageInner() {
 
 export default function InfiniteTriviaPage() {
   return (
-    <AiGate game="Endless Run" redirectTo="/trivia/infinite">
+    <AiGate game="Trivia" redirectTo="/trivia/infinite">
       <Suspense fallback={null}>
         <InfiniteTriviaPageInner />
       </Suspense>
