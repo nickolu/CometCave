@@ -81,8 +81,9 @@ export function DiceboundGame() {
   const ended = isEnded(campaign)
   const anonymous = !configured || Boolean(user?.isAnonymous)
 
+  // 6.75rem = sticky nav (mt-4 + 60px bar) + <main> p-4 top and bottom (measured 108px).
   return (
-    <div className="flex h-[calc(100dvh-var(--dicebound-chrome,8rem))] gap-0 md:gap-6">
+    <div className="flex h-[calc(100dvh-6.75rem)] gap-0 md:gap-6">
       <div className="flex min-w-0 flex-1 flex-col rounded-ds-sm border-2 border-outline-variant bg-surface-container-low/40">
         <header className="flex items-center justify-between gap-3 border-b-2 border-outline-variant px-4 py-3 md:px-8">
           <div className="min-w-0">
@@ -151,8 +152,8 @@ export function DiceboundGame() {
       <aside
         id="dicebound-sheet"
         className={`${
-          sheetOpen ? 'fixed inset-0 z-50 bg-ds-background' : 'hidden'
-        } lg:static lg:z-auto lg:block lg:w-80 lg:shrink-0 lg:rounded-ds-sm lg:border-2 lg:border-outline-variant lg:bg-surface-container-low/40`}
+          sheetOpen ? 'fixed inset-0 z-50 flex flex-col bg-ds-background' : 'hidden'
+        } lg:static lg:z-auto lg:flex lg:flex-col lg:w-80 lg:shrink-0 lg:rounded-ds-sm lg:border-2 lg:border-outline-variant lg:bg-surface-container-low/40`}
       >
         {sheetOpen && (
           <button
@@ -173,7 +174,7 @@ export function DiceboundGame() {
           the same moment is the difference between an offer and a nag.
         */}
         {!ended && (
-          <div className="flex flex-col gap-4 p-5 pt-0">
+          <div className="flex shrink-0 flex-col gap-4 p-5 pt-0">
             {anonymous && <SignInInvite streak={campaign.currentStreak} />}
             <button
               type="button"
