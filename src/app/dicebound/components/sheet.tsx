@@ -44,7 +44,7 @@ export function Sheet({ campaign }: { campaign: Campaign }) {
     .filter(entry => entry.record.rank !== 0 || entry.record.uses > 0)
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-5">
+    <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto p-5">
       <header>
         <h2 className="font-headline text-headline-md text-on-surface">{character.name}</h2>
         <p className="mt-1 text-body-md text-on-surface-variant">{character.concept}</p>
