@@ -6,10 +6,7 @@ export type TriviaFooterTarget =
   | 'home'
   | 'stats'
   | 'leaderboard'
-  | 'infinite-stats'
-  | 'infinite-leaderboard'
   | 'library'
-  | 'calendar'
   | 'wrong-answers'
 
 interface TriviaFooterProps {
@@ -23,10 +20,7 @@ const LINKS: { key: TriviaFooterTarget; label: string; href: string }[] = [
   { key: 'home', label: 'Home', href: '/trivia' },
   { key: 'stats', label: 'My Stats', href: '/trivia/stats' },
   { key: 'leaderboard', label: 'Leaderboard', href: '/trivia/leaderboard' },
-  { key: 'infinite-stats', label: 'Infinite Stats', href: '/trivia/stats?tab=infinite' },
-  { key: 'infinite-leaderboard', label: 'Infinite Ranks', href: '/trivia/leaderboard?tab=infinite' },
   { key: 'library', label: 'Question Library', href: '/trivia/library' },
-  { key: 'calendar', label: 'Calendar', href: '/trivia/calendar' },
   { key: 'wrong-answers', label: 'Wrong Answers', href: '/trivia/wrong-answers' },
 ]
 

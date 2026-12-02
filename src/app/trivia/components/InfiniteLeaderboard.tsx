@@ -346,7 +346,7 @@ export function InfiniteLeaderboard({ onBack }: { onBack: () => void }) {
         Back to Trivia
       </ChunkyButton>
 
-      <TriviaFooter current="infinite-leaderboard" />
+      <TriviaFooter current="leaderboard" />
     </div>
   )
 }

@@ -34,7 +34,7 @@ export async function GET(
         }}
       >
         <div style={{ display: 'flex', fontSize: '32px', color: '#a78bfa', marginBottom: '20px' }}>
-          CometCave Infinite Trivia
+          CometCave Trivia
         </div>
         <div style={{ display: 'flex', fontSize: '80px', marginBottom: '10px' }}>
           🔥 {run.longestStreak} Streak

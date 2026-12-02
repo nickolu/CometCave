@@ -7,7 +7,7 @@ import { Pill } from '@/components/ui/pill'
 import { ROUTE_CONSTANTS } from './route-constants'
 
 const games: readonly { title: string; icon: string; href: string; description: string; hot?: boolean }[] = [
-  { title: 'Daily Trivia', icon: 'quiz', href: ROUTE_CONSTANTS.TRIVIA, description: 'Ten fresh questions a day — beat the clock, keep your streak', hot: true },
+  { title: 'Trivia', icon: 'quiz', href: ROUTE_CONSTANTS.TRIVIA, description: 'Fresh questions every run — keep your streak alive as long as your lives hold out', hot: true },
   { title: 'Clusters', icon: 'grid_view', href: ROUTE_CONSTANTS.CLUSTERS, description: 'Sixteen words hide four groups of four — find them all before four mistakes' },
   { title: 'Meteor Coins', icon: 'toll', href: ROUTE_CONSTANTS.METEOR_COINS, description: 'Time your drops from a swinging arm and push a heap of coins over the edge' },
   { title: 'Blanks', icon: 'edit_note', href: ROUTE_CONSTANTS.BLANKS, description: 'Pick a topic, fill in the blanks blind, then read the story you accidentally wrote' },
@@ -39,7 +39,7 @@ export default function Home() {
               Comet Cave
             </h1>
             <p className="text-body-lg text-on-surface-variant max-w-[30rem] text-pretty">
-              A collection of browser games — play daily trivia, card games, strategy, and more.
+              A collection of browser games — play trivia, card games, strategy, and more.
             </p>
           </div>
           <div className="flex flex-col items-center gap-4 w-full md:w-auto px-8 py-7 rounded-ds-sm bg-surface-container-low shadow-rim-inset-deep border-4 border-surface-container-lowest">

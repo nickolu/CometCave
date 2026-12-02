@@ -1,22 +1,6 @@
 {
   "indexes": [
     {
-      "collectionGroup": "triviaDaily",
-      "queryScope": "COLLECTION_GROUP",
-      "fields": [
-        { "fieldPath": "date", "order": "ASCENDING" },
-        { "fieldPath": "score", "order": "DESCENDING" }
-      ]
-    },
-    {
-      "collectionGroup": "triviaWeekly",
-      "queryScope": "COLLECTION_GROUP",
-      "fields": [
-        { "fieldPath": "weekKey", "order": "ASCENDING" },
-        { "fieldPath": "totalScore", "order": "DESCENDING" }
-      ]
-    },
-    {
       "collectionGroup": "aiQuestions",
       "queryScope": "COLLECTION",
       "fields": [
@@ -109,19 +93,6 @@
     }
   ],
   "fieldOverrides": [
-    {
-      "collectionGroup": "triviaProfile",
-      "fieldPath": "totalScore",
-      "indexes": [
-        { "order": "ASCENDING", "queryScope": "COLLECTION_GROUP" },
-        { "order": "DESCENDING", "queryScope": "COLLECTION_GROUP" }
-      ]
-    },
-    {
-      "collectionGroup": "dailyQuestions",
-      "fieldPath": "date",
-      "indexes": [{ "order": "ASCENDING", "queryScope": "COLLECTION" }]
-    },
     {
       "collectionGroup": "microLand",
       "fieldPath": "blob",

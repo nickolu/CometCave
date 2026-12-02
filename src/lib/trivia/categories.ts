@@ -1,5 +1,3 @@
-import { getTodayPST } from '@/lib/dates'
-
 export const CATEGORY_META: Record<number, { name: string; icon: string }> = {
   9: { name: 'General Knowledge', icon: '🧠' },
   10: { name: 'Books', icon: '📚' },
@@ -25,25 +23,6 @@ export const CATEGORY_META: Record<number, { name: string; icon: string }> = {
   30: { name: 'Gadgets', icon: '📱' },
   31: { name: 'Anime & Manga', icon: '🎌' },
   32: { name: 'Cartoons & Animation', icon: '✏️' },
-}
-
-function daysSinceEpoch(dateStr: string): number {
-  const d = new Date(dateStr + 'T12:00:00-08:00')
-  return Math.floor(d.getTime() / 86400000)
-}
-
-export interface DailyCategory {
-  id: number
-  name: string
-  icon: string
-}
-
-export function getDailyCategory(dateStr?: string): DailyCategory {
-  const date = dateStr ?? getTodayPST()
-  const days = daysSinceEpoch(date)
-  const id = 9 + (days % 24)
-  const meta = CATEGORY_META[id] ?? CATEGORY_META[9]
-  return { id, name: meta.name, icon: meta.icon }
 }
 
 // Questions store their category as the OpenTDB-prefixed name returned by

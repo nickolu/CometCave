@@ -56,7 +56,7 @@ export function InfiniteRulesModal({ defaultMode, onContinue, onCancel }: Props)
         className="bg-surface-container-high rounded-ds-lg p-6 max-w-md w-full shadow-hero flex flex-col gap-4 max-h-[90vh] overflow-y-auto outline-none"
       >
         <div>
-          <h2 id="infinite-rules-title" className="text-on-surface text-xl font-bold mb-1">Infinite Trivia</h2>
+          <h2 id="infinite-rules-title" className="text-on-surface text-xl font-bold mb-1">Trivia</h2>
           {!showRulesText ? (
             <button
               type="button"
@@ -67,7 +67,7 @@ export function InfiniteRulesModal({ defaultMode, onContinue, onCancel }: Props)
             </button>
           ) : (
             <p className="text-on-surface/60 text-sm">
-              An endless run powered by fresh AI-generated questions.
+              An endless run of fresh questions. Keep going until your lives run out.
             </p>
           )}
         </div>

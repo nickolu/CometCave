@@ -268,7 +268,7 @@ export function InfiniteGame({ onBack, onViewStats, onViewLeaderboard, mode = 's
     return (
       <div className="flex flex-col gap-4 max-w-lg mx-auto py-6">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-on-surface mb-1">Infinite Trivia</h2>
+          <h2 className="text-2xl font-bold text-on-surface mb-1">Trivia</h2>
           <button
             type="button"
             onClick={() => setShowRulesOverlay(true)}
@@ -514,7 +514,7 @@ export function InfiniteGame({ onBack, onViewStats, onViewLeaderboard, mode = 's
   if (state.phase === 'idle') {
     return (
       <div className="flex flex-col items-center gap-4 py-8 max-w-lg mx-auto">
-        <div className="text-on-surface/60 text-lg">Loading Infinite Trivia…</div>
+        <div className="text-on-surface/60 text-lg">Loading trivia…</div>
       </div>
     )
   }
