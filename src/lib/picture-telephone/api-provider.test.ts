@@ -103,3 +103,20 @@ describe('apiProvider', () => {
     expect(await limited.checkText('x')).toEqual({ ok: true })
   })
 })
+
+describe('owner debug', () => {
+  it('carries the server debug object into a compact WorkError.debug', () => {
+    const e = mapApiFailure(502, {
+      code: 'UPSTREAM',
+      error: 'The artist got stuck. Try again.',
+      debug: { where: 'image:attempt2', model: 'gpt-image-1', status: 400, message: 'bad image' },
+    })
+    expect(e.debug).toBe('where=image:attempt2 model=gpt-image-1 status=400 message=bad image')
+    expect(toWorkError(e).debug).toBe(e.debug)
+  })
+  it('leaves debug off when the server sent none', () => {
+    const e = mapApiFailure(502, { code: 'UPSTREAM', error: 'x' })
+    expect(e.debug).toBeUndefined()
+    expect('debug' in toWorkError(e)).toBe(false)
+  })
+})

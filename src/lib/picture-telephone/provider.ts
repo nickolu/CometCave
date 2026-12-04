@@ -21,7 +21,7 @@ export interface PictureProvider {
 
 export function toWorkError(err: unknown): WorkError {
   if (err instanceof ProviderError) {
-    return { code: err.code, message: err.message, retryable: err.retryable }
+    return { code: err.code, message: err.message, retryable: err.retryable, ...(err.debug ? { debug: err.debug } : {}) }
   }
   return { code: 'UNKNOWN', message: 'Something went wrong. Try again.', retryable: true }
 }

@@ -14,6 +14,8 @@ export interface ModerationLike {
 export interface ModerationDecision {
   allowed: boolean
   reasons: string[]
+  /** Why moderation was unavailable, when a call threw. For owner-only diagnostics, never shown to players. */
+  error?: unknown
 }
 
 export const UNAVAILABLE = 'unavailable'
@@ -76,8 +78,8 @@ async function run(input: ModerationInput, fn: ModerationFn, timeoutMs: number):
     })
     const result = await Promise.race([fn(input, controller.signal), timeout])
     return decideModeration(result)
-  } catch {
-    return UNAVAILABLE_DECISION()
+  } catch (error) {
+    return { ...UNAVAILABLE_DECISION(), error }
   } finally {
     if (timer) clearTimeout(timer)
   }

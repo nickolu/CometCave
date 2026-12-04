@@ -1,7 +1,7 @@
 import { matchesBlocklist } from './blocklist'
 import { type ModerationFn, isUnavailable, moderateText } from './moderate'
 
-export type TextVerdict = { ok: true } | { ok: false; reason: 'blocked' | 'flagged' | 'unavailable' }
+export type TextVerdict = { ok: true } | { ok: false; reason: 'blocked' | 'flagged' | 'unavailable'; error?: unknown }
 
 /**
  * The text layers for any sentence a player or a model wrote: blocklist first
@@ -13,5 +13,6 @@ export async function checkTextSafety(text: string, moderation: ModerationFn | n
   if (!moderation) return { ok: true }
   const decision = await moderateText(text, moderation)
   if (decision.allowed) return { ok: true }
-  return { ok: false, reason: isUnavailable(decision) ? 'unavailable' : 'flagged' }
+  if (isUnavailable(decision)) return { ok: false, reason: 'unavailable', error: decision.error }
+  return { ok: false, reason: 'flagged' }
 }

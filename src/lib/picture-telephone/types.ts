@@ -47,6 +47,8 @@ export interface WorkError {
   code: WorkErrorCode
   message: string
   retryable: boolean
+  /** Owner-only error details from the server, already formatted. */
+  debug?: string
 }
 
 export type Phase = 'setup' | 'handoff' | 'turn' | 'working' | 'reveal'
