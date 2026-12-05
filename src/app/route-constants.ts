@@ -21,6 +21,7 @@ export const ROUTE_CONSTANTS = {
   PICTURE_TELEPHONE: '/picture-telephone',
   // Prototype (#4042): reachable by URL only, not on the home grid.
   POSTMORTEM: '/postmortem',
+  SINGING_JOURNEY: '/singing-journey',
   // Unlisted on purpose — not on the home grid, not in the nav.
   VOICE_JOURNEY: '/voice-journey',
   WISHLIST: '/wishlist',
