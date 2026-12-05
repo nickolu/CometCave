@@ -4,19 +4,21 @@ import type { Metadata } from 'next'
 import type React from 'react'
 
 /**
- * This page keeps the fonts it was designed with rather than the cave's.
- * It is a practice course with its own look, so it has its own type.
+ * This page keeps its own type rather than the cave's: one family, Plus Jakarta
+ * Sans, set editorially. Hierarchy comes from weight, size and tracking, not from
+ * a second face. Both CSS variables point at the same file so the display/body
+ * split stays available without a second download.
  */
-const fredoka = localFont({
-  src: '../fonts/fredoka-300-700-latin.woff2',
-  weight: '300 700',
+const jakartaDisplay = localFont({
+  src: '../fonts/plus-jakarta-sans-200-800-latin.woff2',
+  weight: '200 800',
   variable: '--font-singing-display',
   display: 'swap',
 })
 
-const nunito = localFont({
-  src: '../fonts/nunito-200-1000-latin.woff2',
-  weight: '200 1000',
+const jakartaBody = localFont({
+  src: '../fonts/plus-jakarta-sans-200-800-latin.woff2',
+  weight: '200 800',
   variable: '--font-singing-body',
   display: 'swap',
 })
@@ -45,5 +47,5 @@ export const metadata: Metadata = {
 }
 
 export default function SingingJourneyLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${fredoka.variable} ${nunito.variable}`}>{children}</div>
+  return <div className={`${jakartaDisplay.variable} ${jakartaBody.variable}`}>{children}</div>
 }
