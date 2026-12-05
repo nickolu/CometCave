@@ -14,9 +14,9 @@ import {
 import { localDayKey, todayLocal, useProgress } from './use-progress'
 
 const TYPE_META: Record<ItemType, { label: string; color: string; bg: string }> = {
-  warmup: { label: 'Warm-up', color: 'var(--sj-amber)', bg: 'var(--sj-warmup-bg)' },
-  concept: { label: 'Learn', color: 'var(--sj-purple)', bg: 'var(--sj-learn-bg)' },
-  song: { label: 'Sing it', color: 'var(--sj-pink)', bg: 'var(--sj-song-bg)' },
+  warmup: { label: 'Warm-up', color: 'var(--sj-warmup-ink)', bg: 'var(--sj-warmup-bg)' },
+  concept: { label: 'Learn', color: 'var(--sj-accent)', bg: 'var(--sj-learn-bg)' },
+  song: { label: 'Sing it', color: 'var(--sj-song-ink)', bg: 'var(--sj-song-bg)' },
 }
 
 const SOLFEGE = ['do', 're', 'mi', 'fa', 'sol', 'la', 'ti', 'do']
@@ -48,26 +48,26 @@ function ScaleMeter({ fraction, width = 240 }: { fraction: number; width?: numbe
                 y1={y}
                 x2={14 + ((i + 1) * (width - 28)) / (n - 1)}
                 y2={h - 16 - ((i + 1) * (h - 34)) / (n - 1)}
-                stroke={i < filled - 1 ? 'var(--sj-purple)' : 'var(--sj-line)'}
-                strokeWidth="2.5"
+                stroke={i < filled - 1 ? 'var(--sj-accent)' : 'var(--sj-line-strong)'}
+                strokeWidth="1.5"
                 strokeLinecap="round"
               />
             )}
             <circle
               cx={x}
               cy={y}
-              r={done ? 7 : 5.5}
-              fill={done ? 'var(--sj-purple)' : 'var(--sj-card)'}
-              stroke={done ? 'var(--sj-purple)' : 'var(--sj-line-strong)'}
-              strokeWidth="2"
+              r={done ? 4 : 3.5}
+              fill={done ? 'var(--sj-accent)' : 'var(--sj-card)'}
+              stroke={done ? 'var(--sj-accent)' : 'var(--sj-line-strong)'}
+              strokeWidth="1.5"
             />
             <text
               x={x}
               y={h - 2}
               textAnchor="middle"
               fontSize="9"
-              fontWeight="800"
-              fill={done ? 'var(--sj-ink)' : 'var(--sj-ghost)'}
+              fontWeight="500"
+              fill="var(--sj-muted)"
             >
               {s}
             </text>
@@ -80,9 +80,10 @@ function ScaleMeter({ fraction, width = 240 }: { fraction: number; width?: numbe
 
 const CARD: React.CSSProperties = {
   background: 'var(--sj-card)',
-  borderRadius: 20,
-  padding: 20,
-  boxShadow: '0 2px 10px rgba(124,58,237,0.08)',
+  borderRadius: 10,
+  padding: 24,
+  border: '1px solid var(--sj-line)',
+  boxShadow: '0 1px 2px var(--sj-shadow)',
 }
 
 /**
@@ -90,8 +91,9 @@ const CARD: React.CSSProperties = {
  *
  * The colors live here as custom properties rather than inline hex, both
  * because the repo's lint rule requires it and because this palette is
- * deliberately *not* the cave's design system — it is the look it was designed with, kept
- * behind one id so it cannot leak into anything else.
+ * deliberately *not* the cave's design system: an editorial, printed-page look (warm
+ * paper, near-black ink, one deep teal accent), kept behind one id so it cannot leak
+ * into anything else.
  */
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -106,26 +108,24 @@ function Shell({ children }: { children: React.ReactNode }) {
     >
       <style>{`
         #singing-journey {
-          --sj-bg: #FBF8FF;
-          --sj-card: #ffffff;
-          --sj-ink: #2A1E3F;
-          --sj-purple: #7C3AED;
-          --sj-purple-soft: #A855F7;
-          --sj-pink: #FF5E8A;
-          --sj-amber: #FFB020;
-          --sj-green: #1F9E7A;
-          --sj-muted: #5C4B7D;
-          --sj-faded: #8578A3;
-          --sj-disabled: #6B5C89;
-          --sj-ghost: #A79BC2;
-          --sj-lilac: #EFE8FA;
-          --sj-lilac-dim: #F0EAFB;
-          --sj-line: #E4DAF6;
-          --sj-line-strong: #CBBBEA;
-          --sj-underline: #E0D5F5;
-          --sj-warmup-bg: #FFF4DC;
-          --sj-learn-bg: #F0E8FF;
-          --sj-song-bg: #FFE7EE;
+          --sj-bg: #F7F4EE;
+          --sj-card: #FFFFFF;
+          --sj-ink: #1E1F1D;
+          --sj-accent: #0F4C4A;
+          --sj-accent-hover: #0B3B39;
+          --sj-accent-soft: #E3EEEC;
+          --sj-done: #2F6B4F;
+          --sj-warmup-ink: #6E4B0E;
+          --sj-song-ink: #8A3A47;
+          --sj-muted: #55574F;
+          --sj-faded: #666860;
+          --sj-line: #E2DDD2;
+          --sj-line-strong: #8C8676;
+          --sj-underline: #BDB6A6;
+          --sj-shadow: rgba(30,31,29,0.05);
+          --sj-warmup-bg: #EFE6D2;
+          --sj-learn-bg: #E1EAE7;
+          --sj-song-bg: #F0DFDC;
         }
         #singing-journey * { box-sizing: border-box; }
         #singing-journey button { cursor: pointer; font-family: inherit; }
@@ -133,12 +133,12 @@ function Shell({ children }: { children: React.ReactNode }) {
         #singing-journey .tabbtn:focus-visible,
         #singing-journey .itemrow:focus-visible,
         #singing-journey .bigbtn:focus-visible,
-        #singing-journey a:focus-visible { outline: 3px solid var(--sj-purple); outline-offset: 2px; border-radius: 6px; }
-        @keyframes singing-pop { 0% { transform: scale(0.6); opacity: 0; } 60% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
-        #singing-journey .topbtn { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,255,255,0.18); color: var(--sj-card); border: none; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; text-decoration: none; }
-        #singing-journey .topbtn:hover { background: rgba(255,255,255,0.3); }
-        #singing-journey .topbtn:focus-visible { outline-color: var(--sj-card); }
-        #singing-journey .celebrate { animation: singing-pop 0.5s ease; }
+        #singing-journey a:focus-visible { outline: 2px solid var(--sj-accent); outline-offset: 2px; border-radius: 6px; }
+        @keyframes singing-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+        #singing-journey .topbtn { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--sj-ink); border: 1px solid var(--sj-line-strong); border-radius: 8px; padding: 6px 14px; font-size: 13px; font-weight: 500; text-decoration: none; }
+        #singing-journey .topbtn:hover { background: var(--sj-accent-soft); border-color: var(--sj-accent); }
+        #singing-journey .primarybtn:hover:not(:disabled) { background: var(--sj-accent-hover); }
+        #singing-journey .celebrate { animation: singing-fade 0.3s ease-out; }
         @media (prefers-reduced-motion: reduce) { #singing-journey .celebrate { animation: none; } }
       `}</style>
       {children}
@@ -214,7 +214,7 @@ export default function SingingJourneyPage() {
   if (!ready) {
     return (
       <Shell>
-        <div style={{ padding: 40, color: 'var(--sj-purple)', fontWeight: 800 }}>Warming up…</div>
+        <div style={{ padding: 40, color: 'var(--sj-accent)', fontWeight: 500 }}>Warming up…</div>
       </Shell>
     )
   }
@@ -223,11 +223,9 @@ export default function SingingJourneyPage() {
     <Shell>
       <header
         style={{
-          background:
-            'linear-gradient(120deg, var(--sj-purple) 0%, var(--sj-purple-soft) 55%, var(--sj-pink) 130%)',
-          color: 'var(--sj-card)',
-          padding: '28px 20px 22px',
-          borderRadius: '0 0 28px 28px',
+          borderBottom: '1px solid var(--sj-line)',
+          color: 'var(--sj-ink)',
+          padding: '32px 20px 28px',
         }}
       >
         <div
@@ -249,7 +247,7 @@ export default function SingingJourneyPage() {
         </div>
         <p
           role="status"
-          style={{ maxWidth: 680, margin: '-6px auto 8px', fontSize: 12, fontWeight: 700, minHeight: 0 }}
+          style={{ maxWidth: 680, margin: '-6px auto 8px', fontSize: 12, fontWeight: 500, color: 'var(--sj-muted)', minHeight: 0 }}
         >
           {shareStatus}
         </p>
@@ -268,45 +266,49 @@ export default function SingingJourneyPage() {
             <h1
               style={{
                 fontFamily: 'var(--font-singing-display), sans-serif',
-                fontWeight: 700,
-                fontSize: 28,
-                lineHeight: 1.1,
+                fontWeight: 600,
+                fontSize: 30,
+                letterSpacing: '-0.02em',
+                lineHeight: 1.15,
                 margin: 0,
               }}
             >
               Singing Journey
             </h1>
-            <div style={{ opacity: 0.9, fontWeight: 700, fontSize: 13, marginTop: 4 }}>
+            <div style={{ color: 'var(--sj-muted)', fontWeight: 500, fontSize: 13, marginTop: 6 }}>
               {currentWeek.phase.name} · {currentWeek.label} · {totalDone}/{totalItems} steps done
             </div>
           </div>
           <div
             style={{
-              background: 'rgba(255,255,255,0.18)',
-              borderRadius: 16,
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              border: '1px solid var(--sj-line-strong)',
+              borderRadius: 8,
               padding: '8px 14px',
-              textAlign: 'center',
+              fontSize: 13,
+              fontWeight: 500,
+              color: 'var(--sj-ink)',
             }}
           >
-            <div
-              style={{
-                fontFamily: 'var(--font-singing-display), sans-serif',
-                fontSize: 24,
-                fontWeight: 700,
-              }}
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="var(--sj-accent)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              🔥 {streak}
-            </div>
-            <div
-              style={{
-                fontSize: 11,
-                fontWeight: 800,
-                letterSpacing: 0.5,
-                textTransform: 'uppercase',
-              }}
-            >
-              day streak
-            </div>
+              <rect x="1.75" y="2.75" width="10.5" height="9.5" rx="1.5" />
+              <path d="M1.75 5.75h10.5M4.5 1.5v2.5M9.5 1.5v2.5" />
+            </svg>
+            <span>
+              <strong style={{ fontWeight: 600, fontSize: 15 }}>{streak}</strong>-day streak
+            </span>
           </div>
         </div>
       </header>
@@ -329,11 +331,11 @@ export default function SingingJourneyPage() {
               style={{
                 flex: 1,
                 padding: '10px 0',
-                borderRadius: 14,
-                border: 'none',
-                fontWeight: 800,
+                borderRadius: 8,
+                border: `1px solid ${tab === key ? 'var(--sj-accent)' : 'var(--sj-line)'}`,
+                fontWeight: 500,
                 fontSize: 14,
-                background: tab === key ? 'var(--sj-ink)' : 'var(--sj-lilac)',
+                background: tab === key ? 'var(--sj-accent)' : 'var(--sj-card)',
                 color: tab === key ? 'var(--sj-card)' : 'var(--sj-muted)',
               }}
             >
@@ -347,11 +349,11 @@ export default function SingingJourneyPage() {
             <div style={{ ...CARD, marginBottom: 14 }}>
               <div
                 style={{
-                  fontSize: 12,
-                  fontWeight: 800,
-                  letterSpacing: 1,
+                  fontSize: 11,
+                  fontWeight: 600,
+                  letterSpacing: '0.12em',
                   textTransform: 'uppercase',
-                  color: 'var(--sj-purple)',
+                  color: 'var(--sj-accent)',
                 }}
               >
                 Up next · {currentWeek.phase.name}, {currentWeek.label}
@@ -363,7 +365,8 @@ export default function SingingJourneyPage() {
                       fontFamily: 'var(--font-singing-display), sans-serif',
                       fontSize: 22,
                       fontWeight: 600,
-                      margin: '8px 0 4px',
+                      letterSpacing: '-0.01em',
+                      margin: '10px 0 6px',
                     }}
                   >
                     {nextItem.title}
@@ -371,9 +374,9 @@ export default function SingingJourneyPage() {
                   <div
                     style={{
                       fontSize: 13,
-                      fontWeight: 700,
+                      fontWeight: 500,
                       color: 'var(--sj-muted)',
-                      marginBottom: 14,
+                      marginBottom: 18,
                     }}
                   >
                     <span
@@ -381,8 +384,8 @@ export default function SingingJourneyPage() {
                         background: TYPE_META[nextItem.type].bg,
                         color: TYPE_META[nextItem.type].color,
                         padding: '3px 10px',
-                        borderRadius: 999,
-                        fontWeight: 800,
+                        borderRadius: 6,
+                        fontWeight: 600,
                         marginRight: 8,
                       }}
                     >
@@ -398,17 +401,18 @@ export default function SingingJourneyPage() {
                         target="_blank"
                         rel="noreferrer"
                         style={{
-                          background: 'var(--sj-pink)',
+                          background: 'var(--sj-accent)',
                           color: 'var(--sj-card)',
                           textDecoration: 'none',
-                          fontWeight: 800,
+                          fontWeight: 500,
+                          fontSize: 14,
                           padding: '12px 18px',
-                          borderRadius: 14,
+                          borderRadius: 8,
                         }}
                       >
                         {video.search
-                          ? '🔎 Find one on YouTube'
-                          : `▶ ${video.label ?? 'Watch on YouTube'}`}
+                          ? 'Find one on YouTube'
+                          : video.label ? `Watch: ${video.label}` : 'Watch on YouTube'}
                       </a>
                     ))}
                     <button
@@ -416,16 +420,16 @@ export default function SingingJourneyPage() {
                       className="bigbtn"
                       onClick={() => toggleItem(nextItem.id)}
                       style={{
-                        background: 'var(--sj-green)',
-                        color: 'var(--sj-card)',
-                        border: 'none',
-                        fontWeight: 800,
+                        background: 'var(--sj-card)',
+                        color: 'var(--sj-done)',
+                        border: '1px solid var(--sj-done)',
+                        fontWeight: 500,
                         padding: '12px 18px',
-                        borderRadius: 14,
+                        borderRadius: 8,
                         fontSize: 14,
                       }}
                     >
-                      ✓ Done!
+                      Mark done
                     </button>
                   </div>
                 </>
@@ -434,10 +438,12 @@ export default function SingingJourneyPage() {
                   style={{
                     fontFamily: 'var(--font-singing-display), sans-serif',
                     fontSize: 20,
+                    fontWeight: 600,
+                    letterSpacing: '-0.01em',
                     marginTop: 8,
                   }}
                 >
-                  Course complete — encore! 🎤
+                  Course complete.
                 </div>
               )}
             </div>
@@ -458,31 +464,32 @@ export default function SingingJourneyPage() {
                       fontFamily: 'var(--font-singing-display), sans-serif',
                       fontSize: 18,
                       fontWeight: 600,
+                      letterSpacing: '-0.01em',
                     }}
                   >
                     Did you practice today?
                   </div>
-                  <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--sj-muted)' }}>
+                  <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--sj-muted)' }}>
                     Even 10 minutes counts.
                   </div>
                 </div>
                 <button
                   type="button"
-                  className="bigbtn"
+                  className="bigbtn primarybtn"
                   onClick={onLogPractice}
                   disabled={practicedToday}
                   style={{
-                    background: practicedToday ? 'var(--sj-lilac)' : 'var(--sj-amber)',
-                    color: practicedToday ? 'var(--sj-disabled)' : 'var(--sj-ink)',
-                    border: 'none',
-                    fontWeight: 800,
+                    background: practicedToday ? 'var(--sj-accent-soft)' : 'var(--sj-accent)',
+                    color: practicedToday ? 'var(--sj-accent)' : 'var(--sj-card)',
+                    border: '1px solid var(--sj-accent)',
+                    fontWeight: 500,
                     padding: '12px 18px',
-                    borderRadius: 14,
+                    borderRadius: 8,
                     fontSize: 14,
                     cursor: practicedToday ? 'default' : 'pointer',
                   }}
                 >
-                  {practicedToday ? 'Logged ✓' : 'I practiced! 🎵'}
+                  {practicedToday ? 'Logged today' : "Log today's practice"}
                 </button>
               </div>
               {celebrate && (
@@ -492,10 +499,11 @@ export default function SingingJourneyPage() {
                     marginTop: 12,
                     fontFamily: 'var(--font-singing-display), sans-serif',
                     fontSize: 18,
-                    color: 'var(--sj-purple)',
+                    fontWeight: 600,
+                    color: 'var(--sj-accent)',
                   }}
                 >
-                  🔥 Streak: {streak} day{streak === 1 ? '' : 's'} — keep singing!
+                  Streak: {streak} day{streak === 1 ? '' : 's'}.
                 </div>
               )}
             </div>
@@ -521,7 +529,7 @@ export default function SingingJourneyPage() {
                       textAlign: 'left',
                       background: 'none',
                       border: 'none',
-                      padding: 18,
+                      padding: 22,
                     }}
                   >
                     <div
@@ -535,10 +543,10 @@ export default function SingingJourneyPage() {
                         <div
                           style={{
                             fontSize: 11,
-                            fontWeight: 800,
-                            letterSpacing: 1,
+                            fontWeight: 600,
+                            letterSpacing: '0.12em',
                             textTransform: 'uppercase',
-                            color: 'var(--sj-purple)',
+                            color: 'var(--sj-accent)',
                           }}
                         >
                           Phase {pi + 1}
@@ -548,11 +556,13 @@ export default function SingingJourneyPage() {
                             fontFamily: 'var(--font-singing-display), sans-serif',
                             fontSize: 20,
                             fontWeight: 600,
+                            letterSpacing: '-0.01em',
+                            margin: '2px 0',
                           }}
                         >
                           {phase.name}
                         </div>
-                        <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--sj-muted)' }}>
+                        <div style={{ fontSize: 13, fontWeight: 400, color: 'var(--sj-muted)' }}>
                           {phase.tagline}
                         </div>
                       </div>
@@ -561,7 +571,7 @@ export default function SingingJourneyPage() {
                         style={{
                           fontFamily: 'var(--font-singing-display), sans-serif',
                           fontSize: 18,
-                          color: 'var(--sj-purple)',
+                          color: 'var(--sj-accent)',
                         }}
                       >
                         {open ? '–' : '+'}
@@ -577,13 +587,13 @@ export default function SingingJourneyPage() {
                       <div
                         key={week.id}
                         style={{
-                          borderTop: '1.5px solid var(--sj-lilac-dim)',
-                          padding: '12px 18px',
+                          borderTop: '1px solid var(--sj-line)',
+                          padding: '14px 22px',
                         }}
                       >
                         <div
                           style={{
-                            fontWeight: 800,
+                            fontWeight: 600,
                             fontSize: 13,
                             color: 'var(--sj-muted)',
                             marginBottom: 8,
@@ -619,26 +629,40 @@ export default function SingingJourneyPage() {
                                 style={{
                                   width: 26,
                                   height: 26,
-                                  borderRadius: 9,
+                                  borderRadius: 6,
                                   flexShrink: 0,
-                                  border: `2.5px solid ${done ? 'var(--sj-green)' : 'var(--sj-line-strong)'}`,
-                                  background: done ? 'var(--sj-green)' : 'var(--sj-card)',
+                                  border: `1.5px solid ${done ? 'var(--sj-done)' : 'var(--sj-line-strong)'}`,
+                                  background: done ? 'var(--sj-done)' : 'var(--sj-card)',
                                   color: 'var(--sj-card)',
-                                  fontWeight: 900,
+                                  fontWeight: 600,
                                   fontSize: 14,
                                   lineHeight: 1,
                                 }}
                               >
-                                {done ? '✓' : ''}
+                                {done && (
+                                  <svg
+                                    width="12"
+                                    height="12"
+                                    viewBox="0 0 12 12"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M2.5 6.5l2.5 2.5 4.5-5.5" />
+                                  </svg>
+                                )}
                               </button>
                               <span
                                 style={{
                                   background: meta.bg,
                                   color: meta.color,
                                   padding: '2px 8px',
-                                  borderRadius: 999,
+                                  borderRadius: 6,
                                   fontSize: 11,
-                                  fontWeight: 800,
+                                  fontWeight: 600,
                                   flexShrink: 0,
                                 }}
                               >
@@ -652,7 +676,7 @@ export default function SingingJourneyPage() {
                                     rel="noreferrer"
                                     style={{
                                       fontSize: 14,
-                                      fontWeight: 700,
+                                      fontWeight: 500,
                                       // Longhand, not the `textDecoration` shorthand: React
                                       // warns when a shorthand and a longhand for the same
                                       // property both change on a rerender, and this row does.
@@ -668,7 +692,7 @@ export default function SingingJourneyPage() {
                                   <span
                                     style={{
                                       fontSize: 14,
-                                      fontWeight: 700,
+                                      fontWeight: 500,
                                       textDecorationLine: done ? 'line-through' : 'none',
                                       color: done ? 'var(--sj-faded)' : 'var(--sj-ink)',
                                     }}
@@ -686,13 +710,13 @@ export default function SingingJourneyPage() {
                                         rel="noreferrer"
                                         style={{
                                           fontSize: 12,
-                                          fontWeight: 800,
-                                          color: 'var(--sj-purple)',
+                                          fontWeight: 500,
+                                          color: 'var(--sj-accent)',
                                           textDecorationLine: 'underline',
                                           textDecorationColor: 'var(--sj-underline)',
                                         }}
                                       >
-                                        ▶ {video.label ?? 'Also watch'}
+                                        {video.label ? `Watch: ${video.label}` : 'Also watch'}
                                       </a>
                                     ))}
                                   </div>
@@ -717,6 +741,7 @@ export default function SingingJourneyPage() {
                   fontFamily: 'var(--font-singing-display), sans-serif',
                   fontSize: 20,
                   fontWeight: 600,
+                  letterSpacing: '-0.01em',
                   marginBottom: 6,
                   marginTop: 0,
                 }}
@@ -725,7 +750,7 @@ export default function SingingJourneyPage() {
               </h2>
               <ScaleMeter fraction={totalDone / totalItems} width={360} />
               <div
-                style={{ fontWeight: 800, fontSize: 13, color: 'var(--sj-muted)', marginTop: 6 }}
+                style={{ fontWeight: 500, fontSize: 13, color: 'var(--sj-muted)', marginTop: 6 }}
               >
                 {totalDone} of {totalItems} steps · {Math.round((totalDone / totalItems) * 100)}%
               </div>
@@ -737,6 +762,7 @@ export default function SingingJourneyPage() {
                   fontFamily: 'var(--font-singing-display), sans-serif',
                   fontSize: 20,
                   fontWeight: 600,
+                  letterSpacing: '-0.01em',
                   marginBottom: 10,
                   marginTop: 0,
                 }}
@@ -758,19 +784,19 @@ export default function SingingJourneyPage() {
                       style={{
                         width: 18,
                         height: 18,
-                        borderRadius: 6,
-                        background: hit ? 'var(--sj-amber)' : 'var(--sj-lilac-dim)',
-                        border: hit ? 'none' : '1.5px solid var(--sj-line)',
+                        borderRadius: 4,
+                        background: hit ? 'var(--sj-accent)' : 'var(--sj-card)',
+                        border: `1px solid ${hit ? 'var(--sj-accent)' : 'var(--sj-line)'}`,
                       }}
                     />
                   )
                 })}
               </div>
               <div
-                style={{ fontWeight: 800, fontSize: 13, color: 'var(--sj-muted)', marginTop: 10 }}
+                style={{ fontWeight: 500, fontSize: 13, color: 'var(--sj-muted)', marginTop: 10 }}
               >
                 Last 4 weeks · {log.length} total practice day{log.length === 1 ? '' : 's'} ·
-                current streak 🔥 {streak}
+                current streak {streak}
               </div>
             </div>
           </section>
